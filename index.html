@@ -101,6 +101,13 @@
         border-top: 1px solid var(--border);
         margin-top: 10px;
       }
+      .lock-card {
+        text-align: center;
+        padding: 36px 20px;
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+      }
       .hidden { display: none !important; }
     </style>
   </head>
@@ -118,49 +125,59 @@
         </div>
       </header>
 
-      <div class="grid-2">
-        <section class="card">
-          <div class="row">
-            <input id="scan-input" type="search" placeholder="Ştrix-kod, SKU və ya ad ilə axtar..." autocomplete="off" />
-            <button id="cam-btn" class="btn-soft" type="button">Kamera</button>
-          </div>
-
-          <div id="cam-wrap" class="video-box hidden">
-            <video id="cam-video" playsinline muted></video>
-          </div>
-
-          <div id="product-results" class="results"></div>
-        </section>
-
-        <section class="card">
-          <h2 style="margin:0 0 10px;">Kassa Səbəti</h2>
-          <div id="cart-list"></div>
-
-          <div class="total-bar">
-            <span>Yekun:</span>
-            <span id="cart-total">₼0,00</span>
-          </div>
-
-          <div style="display:grid; gap:8px;">
-            <input id="customer-name" type="text" placeholder="Müştəri adı (istəyə bağlı)" />
-            <input id="customer-phone" type="tel" placeholder="Telefon (+994...)" />
-            <select id="payment-method">
-              <option value="cash">Nağd (Cash)</option>
-              <option value="card">Kart</option>
-              <option value="transfer">Köçürmə / m10</option>
-            </select>
-            <button id="checkout-btn" class="btn-primary" type="button" disabled>Satışı təsdiqlə</button>
-            <button id="clear-btn" class="btn-danger" type="button">Səbəti təmizlə</button>
-          </div>
-
-          <div id="pos-status" class="status hidden"></div>
-        </section>
-      </div>
-
-      <section class="card">
-        <h2 style="margin:0 0 10px;">Son POS Satışları</h2>
-        <div id="sales-log" class="results"></div>
+      <section id="pos-lock" class="card lock-card">
+        <h2 style="margin:0;">Miko Shop POS — Qapalı Giriş</h2>
+        <div id="lock-msg" class="muted">
+          Bu səhifə yalnız mikoshopofficial@gmail.com hesabı üçündür.
+        </div>
+        <button id="lock-login-btn" class="btn-primary" type="button">Google ilə daxil ol</button>
       </section>
+
+      <main id="pos-app" class="hidden" style="display:grid; gap:14px;">
+        <div class="grid-2">
+          <section class="card">
+            <div class="row">
+              <input id="scan-input" type="search" placeholder="Ştrix-kod, SKU və ya ad ilə axtar..." autocomplete="off" />
+              <button id="cam-btn" class="btn-soft" type="button">Kamera</button>
+            </div>
+
+            <div id="cam-wrap" class="video-box hidden">
+              <video id="cam-video" playsinline muted></video>
+            </div>
+
+            <div id="product-results" class="results"></div>
+          </section>
+
+          <section class="card">
+            <h2 style="margin:0 0 10px;">Kassa Səbəti</h2>
+            <div id="cart-list"></div>
+
+            <div class="total-bar">
+              <span>Yekun:</span>
+              <span id="cart-total">₼0,00</span>
+            </div>
+
+            <div style="display:grid; gap:8px;">
+              <input id="customer-name" type="text" placeholder="Müştəri adı (istəyə bağlı)" />
+              <input id="customer-phone" type="tel" placeholder="Telefon (+994...)" />
+              <select id="payment-method">
+                <option value="cash">Nağd (Cash)</option>
+                <option value="card">Kart</option>
+                <option value="transfer">Köçürmə / m10</option>
+              </select>
+              <button id="checkout-btn" class="btn-primary" type="button" disabled>Satışı təsdiqlə</button>
+              <button id="clear-btn" class="btn-danger" type="button">Səbəti təmizlə</button>
+            </div>
+
+            <div id="pos-status" class="status hidden"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2 style="margin:0 0 10px;">Son POS Satışları</h2>
+          <div id="sales-log" class="results"></div>
+        </section>
+      </main>
     </div>
 
     <script type="module" src="app.js"></script>
