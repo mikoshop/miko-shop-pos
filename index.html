@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miko Shop POS</title>
+    <style>
+      :root {
+        --bg: #f4f7fa;
+        --card: #ffffff;
+        --ink: #102a43;
+        --muted: #486581;
+        --accent: #1d4ed8;
+        --accent-soft: #eff6ff;
+        --ok: #0f766e;
+        --err: #b91c1c;
+        --border: rgba(16, 42, 67, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .pos-wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 14px;
+        display: grid;
+        gap: 14px;
+      }
+      .topbar, .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 14px;
+      }
+      @media (max-width: 820px) {
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+      input, select, button {
+        font: inherit;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+      }
+      input, select { background: #fff; color: var(--ink); width: 100%; }
+      button { cursor: pointer; font-weight: 700; background: var(--card); color: var(--ink); }
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+      .btn-danger { color: var(--err); }
+      .muted { color: var(--muted); font-size: 0.88rem; }
+      .results {
+        display: grid;
+        gap: 8px;
+        max-height: 360px;
+        overflow: auto;
+        margin-top: 10px;
+      }
+      .prod-row, .cart-row, .sale-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+      .qty-box button { padding: 4px 10px; }
+      .video-box {
+        margin-top: 10px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0b1726;
+      }
+      video { width: 100%; max-height: 240px; display: block; object-fit: cover; }
+      .status { margin-top: 10px; font-weight: 600; }
+      .status.err { color: var(--err); }
+      .status.ok { color: var(--ok); }
+      .total-bar {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.15rem;
+        font-weight: 800;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        margin-top: 10px;
+      }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="pos-wrap">
+      <header class="topbar">
+        <div>
+          <strong>Miko Shop POS</strong>
+          <div id="pos-user" class="muted">Giriş edilməyib</div>
+        </div>
+        <div class="row">
+          <button id="lang-toggle" type="button">AZ / RU</button>
+          <button id="login-btn" class="btn-primary" type="button">Google ilə daxil ol</button>
+          <button id="logout-btn" class="hidden" type="button">Çıxış</button>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="row">
+            <input id="scan-input" type="search" placeholder="Ştrix-kod, SKU və ya ad ilə axtar..." autocomplete="off" />
+            <button id="cam-btn" class="btn-soft" type="button">Kamera</button>
+          </div>
+
+          <div id="cam-wrap" class="video-box hidden">
+            <video id="cam-video" playsinline muted></video>
+          </div>
+
+          <div id="product-results" class="results"></div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin:0 0 10px;">Kassa Səbəti</h2>
+          <div id="cart-list"></div>
+
+          <div class="total-bar">
+            <span>Yekun:</span>
+            <span id="cart-total">₼0,00</span>
+          </div>
+
+          <div style="display:grid; gap:8px;">
+            <input id="customer-name" type="text" placeholder="Müştəri adı (istəyə bağlı)" />
+            <input id="customer-phone" type="tel" placeholder="Telefon (+994...)" />
+            <select id="payment-method">
+              <option value="cash">Nağd (Cash)</option>
+              <option value="card">Kart</option>
+              <option value="transfer">Köçürmə / m10</option>
+            </select>
+            <button id="checkout-btn" class="btn-primary" type="button" disabled>Satışı təsdiqlə</button>
+            <button id="clear-btn" class="btn-danger" type="button">Səbəti təmizlə</button>
+          </div>
+
+          <div id="pos-status" class="status hidden"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;">Son POS Satışları</h2>
+        <div id="sales-log" class="results"></div>
+      </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
