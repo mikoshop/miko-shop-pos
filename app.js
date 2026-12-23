@@ -30,10 +30,13 @@ const firebaseConfig = {
   appId: "1:635128140334:web:c408b6b722eb3bf72205bf",
 };
 
+const ALLOWED_EMAIL = "mikoshopofficial@gmail.com";
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
 
 const DRAFT_KEY = "miko_pos_draft_v1";
 const LANG_KEY = "miko_lang_v1";
@@ -51,11 +54,16 @@ let stream = null;
 let scanTimer = null;
 let unsubSales = null;
 let lastScannedCode = "";
+let deniedNotice = "";
 
 const el = {
   user: document.getElementById("pos-user"),
   login: document.getElementById("login-btn"),
+  lockLogin: document.getElementById("lock-login-btn"),
   logout: document.getElementById("logout-btn"),
+  lockCard: document.getElementById("pos-lock"),
+  lockMsg: document.getElementById("lock-msg"),
+  appMain: document.getElementById("pos-app"),
   langToggle: document.getElementById("lang-toggle"),
   scanInput: document.getElementById("scan-input"),
   camBtn: document.getElementById("cam-btn"),
@@ -74,11 +82,29 @@ const el = {
 };
 
 const fmtAZN = (n) => `₼${Number(n || 0).toFixed(2).replace(".", ",")}`;
+const isAuthorized = (user) =>
+  Boolean(
+    user &&
+      String(user.email || "").trim().toLowerCase() === ALLOWED_EMAIL &&
+      user.emailVerified !== false
+  );
 
 function setStatus(msg, type = "") {
   el.status.textContent = msg;
   el.status.className = `status ${type}`.trim();
   el.status.classList.toggle("hidden", !msg);
+}
+
+function stopCamera() {
+  if (scanTimer) {
+    clearInterval(scanTimer);
+    scanTimer = null;
+  }
+  if (stream) {
+    stream.getTracks().forEach((t) => t.stop());
+    stream = null;
+  }
+  el.camWrap.classList.add("hidden");
 }
 
 function saveDraft() {
@@ -113,10 +139,7 @@ function addToCart(p) {
 }
 
 async function assignBarcode(p) {
-  if (!currentUser) {
-    setStatus("Barkod yazmaq üçün əvvəlcə Google ilə daxil olun.", "err");
-    return;
-  }
+  if (!isAuthorized(currentUser)) return;
   const typed = el.scanInput.value.trim();
   const suggestion = typed || lastScannedCode || p.barcode || "";
   const code = window.prompt(`"${p.name}" üçün ştrix-kod daxil edin:`, suggestion);
@@ -208,10 +231,11 @@ function renderCart() {
   }
 
   el.cartTotal.textContent = fmtAZN(total);
-  el.checkout.disabled = !currentUser || items.length === 0;
+  el.checkout.disabled = !isAuthorized(currentUser) || items.length === 0;
 }
 
 async function loadProducts() {
+  if (!isAuthorized(currentUser)) return;
   const snap = await getDocs(collection(db, "products"));
   products = snap.docs.map((d) => ({ docId: d.id, ...d.data() }));
   products.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
@@ -220,10 +244,7 @@ async function loadProducts() {
 
 async function toggleCamera() {
   if (stream) {
-    clearInterval(scanTimer);
-    stream.getTracks().forEach((t) => t.stop());
-    stream = null;
-    el.camWrap.classList.add("hidden");
+    stopCamera();
     return;
   }
 
@@ -292,43 +313,85 @@ el.langToggle.addEventListener("click", () => {
   setStatus(lang === "ru" ? "Язык: RU" : "Dil: AZ", "ok");
 });
 
-el.login.addEventListener("click", () => signInWithPopup(auth, provider));
+const triggerLogin = () => signInWithPopup(auth, provider).catch((err) => {
+  deniedNotice = err.message;
+  el.lockMsg.textContent = deniedNotice;
+});
+
+el.login.addEventListener("click", triggerLogin);
+el.lockLogin.addEventListener("click", triggerLogin);
 el.logout.addEventListener("click", () => signOut(auth));
 
-onAuthStateChanged(auth, (user) => {
-  currentUser = user;
-  el.user.textContent = user ? user.displayName || user.email : "Giriş edilməyib";
-  el.login.classList.toggle("hidden", Boolean(user));
-  el.logout.classList.toggle("hidden", !user);
-  renderCart();
-
+onAuthStateChanged(auth, async (user) => {
   if (unsubSales) {
     unsubSales();
     unsubSales = null;
   }
-  if (user) {
-    const q = query(
-      collection(db, "orders"),
-      where("channel", "==", "pos"),
-      orderBy("createdAt", "desc"),
-      limit(20)
-    );
-    unsubSales = onSnapshot(q, (snap) => {
-      el.salesLog.innerHTML = "";
-      snap.forEach((d) => {
-        const o = d.data();
-        const row = document.createElement("div");
-        row.className = "sale-row";
-        row.innerHTML = `<div><strong>${o.productName}</strong><div class="muted">${o.paymentMethod || "cash"} · ${o.customerName || ""}</div></div><strong>${fmtAZN(o.totalPrice)}</strong>`;
-        el.salesLog.appendChild(row);
-      });
-    });
+
+  if (user && !isAuthorized(user)) {
+    currentUser = null;
+    stopCamera();
+    el.salesLog.innerHTML = "";
+    el.results.innerHTML = "";
+    deniedNotice = `Giriş qadağandır (${user.email}). Yalnız ${ALLOWED_EMAIL} POS-u görə bilər.`;
+    el.user.textContent = "Giriş qadağandır";
+    el.lockMsg.textContent = deniedNotice;
+    el.lockCard.classList.remove("hidden");
+    el.appMain.classList.add("hidden");
+    el.login.classList.remove("hidden");
+    el.logout.classList.add("hidden");
+    await signOut(auth);
+    return;
   }
+
+  currentUser = user;
+  const ok = isAuthorized(user);
+
+  if (!ok) {
+    stopCamera();
+    el.salesLog.innerHTML = "";
+    el.results.innerHTML = "";
+    el.user.textContent = "Giriş edilməyib";
+    el.lockMsg.textContent =
+      deniedNotice || `Bu səhifə yalnız ${ALLOWED_EMAIL} hesabı üçündür.`;
+    el.lockCard.classList.remove("hidden");
+    el.appMain.classList.add("hidden");
+    el.login.classList.remove("hidden");
+    el.logout.classList.add("hidden");
+    renderCart();
+    return;
+  }
+
+  deniedNotice = "";
+  el.user.textContent = user.email;
+  el.lockCard.classList.add("hidden");
+  el.appMain.classList.remove("hidden");
+  el.login.classList.add("hidden");
+  el.logout.classList.remove("hidden");
+  renderCart();
+  await loadProducts();
+
+  const q = query(
+    collection(db, "orders"),
+    where("channel", "==", "pos"),
+    orderBy("createdAt", "desc"),
+    limit(20)
+  );
+  unsubSales = onSnapshot(q, (snap) => {
+    el.salesLog.innerHTML = "";
+    snap.forEach((d) => {
+      const o = d.data();
+      const row = document.createElement("div");
+      row.className = "sale-row";
+      row.innerHTML = `<div><strong>${o.productName}</strong><div class="muted">${o.paymentMethod || "cash"} · ${o.customerName || ""}</div></div><strong>${fmtAZN(o.totalPrice)}</strong>`;
+      el.salesLog.appendChild(row);
+    });
+  });
 });
 
 el.checkout.addEventListener("click", async () => {
   const items = [...cart.values()];
-  if (!currentUser || !items.length) return;
+  if (!isAuthorized(currentUser) || !items.length) return;
   el.checkout.disabled = true;
   setStatus("Satış qeydə alınır...", "");
 
@@ -395,4 +458,3 @@ el.checkout.addEventListener("click", async () => {
 });
 
 renderCart();
-loadProducts();
