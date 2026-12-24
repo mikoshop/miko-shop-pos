@@ -46,11 +46,7 @@
         gap: 10px;
       }
       .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-      .tabs {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
       .tab-btn {
         background: var(--card);
         border: 1px solid var(--border);
@@ -69,6 +65,21 @@
         grid-template-columns: 1.15fr 0.85fr;
         gap: 14px;
       }
+      .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .profile-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        display: grid;
+        gap: 8px;
+        text-align: left;
+        background: var(--bg);
+      }
       .kpi-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -80,14 +91,8 @@
         border-radius: 12px;
         padding: 12px;
       }
-      .kpi-val {
-        font-size: 1.3rem;
-        font-weight: 800;
-        margin-top: 4px;
-      }
-      @media (max-width: 820px) {
-        .grid-2 { grid-template-columns: 1fr; }
-      }
+      .kpi-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
       input, select, button {
         font: inherit;
         border-radius: 10px;
@@ -120,23 +125,9 @@
         border: 1px solid var(--border);
         border-radius: 12px;
       }
-      .cart-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-      .cart-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-      }
-      .cart-disc {
-        display: grid;
-        grid-template-columns: 1fr 90px;
-        gap: 6px;
-        align-items: center;
-      }
+      .cart-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .cart-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .cart-disc { display: grid; grid-template-columns: 1fr 90px; gap: 6px; align-items: center; }
       .qty-box { display: inline-flex; align-items: center; gap: 6px; }
       .qty-box button { padding: 4px 10px; }
       .video-box {
@@ -144,8 +135,10 @@
         border-radius: 12px;
         overflow: hidden;
         background: #0b1726;
+        min-height: 200px;
       }
-      video { width: 100%; max-height: 240px; display: block; object-fit: cover; }
+      #cam-reader { width: 100%; }
+      #cam-reader video { width: 100%; max-height: 260px; display: block; object-fit: cover; }
       .status { margin-top: 10px; font-weight: 600; }
       .status.err { color: var(--err); }
       .status.ok { color: var(--ok); }
@@ -166,16 +159,8 @@
         justify-items: center;
       }
       .table-wrap { overflow-x: auto; margin-top: 10px; }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.9rem;
-      }
-      th, td {
-        text-align: left;
-        padding: 8px 6px;
-        border-bottom: 1px solid var(--border);
-      }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
       th { color: var(--muted); font-size: 0.82rem; }
       .modal-backdrop {
         position: fixed;
@@ -222,6 +207,8 @@
           <div id="pos-user" class="muted">Giriş edilməyib</div>
         </div>
         <div class="row">
+          <button id="switch-profile-btn" class="hidden" type="button">Profil dəyiş</button>
+          <button id="profile-pins-btn" class="hidden" type="button">Parollar</button>
           <button id="login-btn" class="btn-primary" type="button">Google ilə daxil ol</button>
           <button id="logout-btn" class="hidden" type="button">Çıxış</button>
         </div>
@@ -235,12 +222,35 @@
         <button id="lock-login-btn" class="btn-primary" type="button">Google ilə daxil ol</button>
       </section>
 
+      <!-- PROFILE SELECTOR -->
+      <section id="profile-picker" class="card hidden">
+        <h2 style="margin:0;">Profil seçin</h2>
+        <div class="muted">Admin və Miko Shop profilləri parolla qorunur; Cashier parolsuz açılır.</div>
+        <div class="profile-grid">
+          <button class="profile-card" data-profile="admin" type="button">
+            <strong>Admin</strong>
+            <span class="muted">Tam idarəetmə, maya dəyəri, hesabat və parol ayarları</span>
+            <span class="btn-sm btn-primary" style="justify-self:start;">Parolla daxil ol</span>
+          </button>
+          <button class="profile-card" data-profile="mikoshop" type="button">
+            <strong>Miko Shop</strong>
+            <span class="muted">Kassa, mal qəbulu, anbar qalığı və günlük hesabat</span>
+            <span class="btn-sm btn-soft" style="justify-self:start;">Parolla daxil ol</span>
+          </button>
+          <button class="profile-card" data-profile="cashier" type="button">
+            <strong>Cashier</strong>
+            <span class="muted">Yalnız satış kassa ekranı (məhdudlaşdırılmış)</span>
+            <span class="btn-sm btn-ok" style="justify-self:start;">Daxil ol</span>
+          </button>
+        </div>
+      </section>
+
       <main id="pos-app" class="hidden" style="display:grid; gap:14px;">
         <nav class="tabs">
           <button class="tab-btn active" data-tab="pos" type="button">Kassa</button>
-          <button class="tab-btn" data-tab="stockin" type="button">Yeni Mal Qəbulu</button>
-          <button class="tab-btn" data-tab="inventory" type="button">Anbar / Qalıq</button>
-          <button class="tab-btn" data-tab="report" type="button">Günlük Hesabat</button>
+          <button class="tab-btn" data-tab="stockin" data-tab-role="ops" type="button">Yeni Mal Qəbulu</button>
+          <button class="tab-btn" data-tab="inventory" data-tab-role="ops" type="button">Anbar / Qalıq</button>
+          <button class="tab-btn" data-tab="report" data-tab-role="ops" type="button">Günlük Hesabat</button>
         </nav>
 
         <!-- TAB 1: KASSA -->
@@ -250,9 +260,13 @@
               <div class="row" style="flex-wrap:nowrap;">
                 <input id="scan-input" type="search" placeholder="Ştrix-kod, SKU və ya ad ilə axtar..." autocomplete="off" />
                 <button id="cam-btn" class="btn-soft" type="button" style="white-space:nowrap;">Kamera</button>
+                <label class="btn-sm" style="white-space:nowrap; cursor:pointer; display:inline-flex; align-items:center;">
+                  Şəkil
+                  <input id="photo-scan-input" type="file" accept="image/*" capture="environment" class="hidden" />
+                </label>
               </div>
               <div id="cam-wrap" class="video-box hidden">
-                <video id="cam-video" playsinline muted></video>
+                <div id="cam-reader"></div>
               </div>
               <div id="product-results" class="results"></div>
             </section>
@@ -265,7 +279,7 @@
                 <span>Yekun:</span>
                 <span id="cart-total">₼0,00</span>
               </div>
-              <div id="cart-meta" class="muted" style="margin-bottom:10px;">Endirim: ₼0,00 · Təxmini qazanc: ₼0,00</div>
+              <div id="cart-meta" class="muted" style="margin-bottom:10px;">Endirim: ₼0,00</div>
 
               <div style="display:grid; gap:8px;">
                 <input id="customer-name" type="text" placeholder="Müştəri adı (istəyə bağlı)" />
@@ -335,7 +349,7 @@
               <div class="muted">Ümumi ədəd</div>
               <div id="inv-kpi-units" class="kpi-val">0</div>
             </div>
-            <div class="kpi-box">
+            <div class="kpi-box" data-admin-only="1">
               <div class="muted">Anbar maya dəyəri</div>
               <div id="inv-kpi-cost" class="kpi-val">₼0,00</div>
             </div>
@@ -349,7 +363,7 @@
               <thead>
                 <tr>
                   <th>Məhsul</th>
-                  <th>Alış</th>
+                  <th data-admin-only="1">Alış</th>
                   <th>Satış</th>
                   <th>Qalıq</th>
                   <th>Əməliyyat</th>
@@ -375,11 +389,11 @@
               <div class="muted">Dövriyyə (Satış)</div>
               <div id="rep-rev" class="kpi-val">₼0,00</div>
             </div>
-            <div class="kpi-box">
+            <div class="kpi-box" data-admin-only="1">
               <div class="muted">Maya dəyəri (Alış)</div>
               <div id="rep-cost" class="kpi-val">₼0,00</div>
             </div>
-            <div class="kpi-box">
+            <div class="kpi-box" data-admin-only="1">
               <div class="muted">Xalis qazanc</div>
               <div id="rep-profit" class="kpi-val ok-text">₼0,00</div>
             </div>
@@ -403,6 +417,23 @@
       </div>
     </div>
 
+    <!-- MODAL: PROFIL PAROLLARI (ADMIN) -->
+    <div id="pins-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3 style="margin:0;">Profil Parolları</h3>
+        <div class="muted">Boş saxlasanız, mövcud parol dəyişməz. (Cashier parolsuzdur.)</div>
+        <label class="muted">Admin yeni parolu</label>
+        <input id="pin-admin-input" type="password" placeholder="Admin PIN / parol" />
+        <label class="muted">Miko Shop yeni parolu</label>
+        <input id="pin-miko-input" type="password" placeholder="Miko Shop PIN / parol" />
+        <div class="row" style="justify-content:flex-end;">
+          <button id="pins-save-btn" class="btn-primary" type="button">Yadda saxla</button>
+          <button id="pins-close-btn" type="button">Bağla</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <script type="module" src="app.js"></script>
   </body>
 </html>
