@@ -1,0 +1,4132 @@
+[
+  {
+    "sku": "1994",
+    "barcode": "6977648531910",
+    "name": "Nature rosmarin sabun orginal",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 10,
+    "available": true
+  },
+  {
+    "sku": "1993",
+    "barcode": "6924565912278",
+    "name": "qadınlar üçün ülgüc",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1992",
+    "barcode": "6927593120516",
+    "name": "Uşaq su qabı",
+    "category": "Oyuncaqlar",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1991",
+    "barcode": "4690302119904",
+    "name": "Lancelot kişi dezodorant antiperesporant 0539",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.96,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1990",
+    "barcode": "4690302496296",
+    "name": "Lancelot kişi dezodorant 0507",
+    "category": "Faberlic",
+    "price": 7.2,
+    "costPrice": 5.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1989",
+    "barcode": "4690302173425",
+    "name": "Lancelot kişi pena 0533",
+    "category": "Faberlic",
+    "price": 8.4,
+    "costPrice": 6.21,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1988",
+    "barcode": "4650474005382",
+    "name": "Lancelot kişi şampun 10325",
+    "category": "Faberlic",
+    "price": 7.9,
+    "costPrice": 5.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1987",
+    "barcode": "4690302401795",
+    "name": "Lancelot lasyon 0545",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.96,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1986",
+    "barcode": "4650474019877",
+    "name": "Salon Care keratinli balzam 10338",
+    "category": "Faberlic",
+    "price": 9.6,
+    "costPrice": 7.1,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1985",
+    "barcode": "4650474019860",
+    "name": "Salon Care keratinli şampun 10337",
+    "category": "Faberlic",
+    "price": 9.6,
+    "costPrice": 7.1,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1984",
+    "barcode": "4650474021764",
+    "name": "Expert şampun 10352",
+    "category": "Faberlic",
+    "price": 12.0,
+    "costPrice": 8.88,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1983",
+    "barcode": "4650474041595",
+    "name": "Qara zirə balamı 10307",
+    "category": "Faberlic",
+    "price": 5.69,
+    "costPrice": 3.55,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1982",
+    "barcode": "4760073108114",
+    "name": "Yağsökücü viplife",
+    "category": "Viplife",
+    "price": 5.0,
+    "costPrice": 3.75,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1981",
+    "barcode": "2079888303761",
+    "name": "Ərp pas sökücü 50002",
+    "category": "Miko Shop",
+    "price": 5.0,
+    "costPrice": 3.25,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1980",
+    "barcode": "2003289263805",
+    "name": "Ləkə çıxarıcı sprey 50003",
+    "category": "Miko Shop",
+    "price": 4.0,
+    "costPrice": 1.75,
+    "stock": 7,
+    "available": true
+  },
+  {
+    "sku": "1979",
+    "barcode": "2027120132280",
+    "name": "Şüşə silən 50014",
+    "category": "Miko Shop",
+    "price": 4.0,
+    "costPrice": 2.25,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1978",
+    "barcode": "2063961723720",
+    "name": "Yağsökücü 50001",
+    "category": "Miko Shop",
+    "price": 3.5,
+    "costPrice": 1.53,
+    "stock": 12,
+    "available": true
+  },
+  {
+    "sku": "1977",
+    "barcode": "2010179514978",
+    "name": "Kafel Tualet Təmizləyici 50010",
+    "category": "Miko Shop",
+    "price": 4.0,
+    "costPrice": 1.75,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1976",
+    "barcode": "4650474040307",
+    "name": "Faberlic əl kremi retinol 12239",
+    "category": "Faberlic",
+    "price": 2.5,
+    "costPrice": 1.94,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1975",
+    "barcode": "4650474008017",
+    "name": "Faberlic maye sabun 30707",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1974",
+    "barcode": "4650474016418",
+    "name": "Faberlic vişnə maye sabun 30227",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1973",
+    "barcode": "4690302651138",
+    "name": "Faberlic ləkəçıxarıcı 30151",
+    "category": "Faberlic",
+    "price": 3.0,
+    "costPrice": 0.03,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1972",
+    "barcode": "4690302633875",
+    "name": "Faberlic yağsökücü 30119",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1971",
+    "barcode": "4650474040659",
+    "name": "Faberlic Grizzly 30117",
+    "category": "Faberlic",
+    "price": 6.5,
+    "costPrice": 4.81,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1970",
+    "barcode": "6970778330170",
+    "name": "Baby suit uşaq seti",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 5.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1969",
+    "barcode": "4650474043728",
+    "name": "Faberlic hədiyyə paketi",
+    "category": "Faberlic",
+    "price": 1.0,
+    "costPrice": 0.25,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1968",
+    "barcode": "4650474019440",
+    "name": "Faberlic grizzly 30118",
+    "category": "Faberlic",
+    "price": 6.49,
+    "costPrice": 4.24,
+    "stock": 7,
+    "available": true
+  },
+  {
+    "sku": "1967",
+    "barcode": "6972290981137",
+    "name": "Layner kiko seglam",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1966",
+    "barcode": "7822335556808",
+    "name": "Fırça iri",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1965",
+    "barcode": "6926641003320",
+    "name": "Yuyunmaq üçün süngər",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1964",
+    "barcode": "4650474005696",
+    "name": "faberlic qaş sabtləyici 5021",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1963",
+    "barcode": "4650474024185",
+    "name": "Faberlic vitamania gel scrup 8881",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1962",
+    "barcode": "4690302631581",
+    "name": "Faberlic antiperesporant ideo 2647",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1961",
+    "barcode": "4650474005344",
+    "name": "Faberlic Üz kremi 12161",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.03,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1960",
+    "barcode": "4650474005375",
+    "name": "Faberlic Üz remi aloe 12062",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.03,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1959",
+    "barcode": "4690302757434",
+    "name": "Epert ağrı kəsici krem 1359",
+    "category": "Faberlic",
+    "price": 9.6,
+    "costPrice": 7.1,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1958",
+    "barcode": "4650474024086",
+    "name": "Firm lift üz kremi 13021",
+    "category": "Faberlic",
+    "price": 15.0,
+    "costPrice": 7.84,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1957",
+    "barcode": "4690302785765",
+    "name": "Faberlic üz remi 3718",
+    "category": "Faberlic",
+    "price": 7.0,
+    "costPrice": 4.07,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1956",
+    "barcode": "2006330983905",
+    "name": "Jev Tonal krem 17",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1955",
+    "barcode": "4690302784867",
+    "name": "Tuş 2 xl 5087",
+    "category": "Faberlic",
+    "price": 5.0,
+    "costPrice": 2.66,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1954",
+    "barcode": "4650474018214",
+    "name": "Mur Mur rouge 3098",
+    "category": "Faberlic",
+    "price": 20.0,
+    "costPrice": 14.44,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1953",
+    "barcode": "6971764152332 6971764152349",
+    "name": "Estelin Bədən skrabı",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1952",
+    "barcode": "4650062123832 4650062123856",
+    "name": "Samiy Sok  üz yuma geli",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 7,
+    "available": true
+  },
+  {
+    "sku": "1951",
+    "barcode": "3800010502313",
+    "name": "Acroactive max",
+    "category": "Clavdio",
+    "price": 5.5,
+    "costPrice": 1.0,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1950",
+    "barcode": "4690302685802",
+    "name": "itS Clear tonal krem bb 6550",
+    "category": "Faberlic",
+    "price": 8.0,
+    "costPrice": 5.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1949",
+    "barcode": "4690302725624",
+    "name": "Hyaluronca üz yuma geli",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 0.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1948",
+    "barcode": "3800010513241",
+    "name": "Keçi Südü  saç maskası",
+    "category": "Viplife",
+    "price": 7.0,
+    "costPrice": 2.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1947",
+    "barcode": "3800010513234",
+    "name": "Keçi Südü  şampun",
+    "category": "Viplife",
+    "price": 7.0,
+    "costPrice": 2.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1946",
+    "barcode": "3800010513203",
+    "name": "Keçi Südü üz remi",
+    "category": "Viplife",
+    "price": 6.0,
+    "costPrice": 1.17,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1945",
+    "barcode": "3800010516525",
+    "name": "Rose And Pearl üz maskası",
+    "category": "Viplife",
+    "price": 6.0,
+    "costPrice": 2.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1944",
+    "barcode": "3800010516501",
+    "name": "Rose And Pearl üz kremi spf 15",
+    "category": "Viplife",
+    "price": 8.5,
+    "costPrice": 4.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1943",
+    "barcode": "3800010516532",
+    "name": "Rose And Pearl üz südü",
+    "category": "Viplife",
+    "price": 6.0,
+    "costPrice": 2.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1942",
+    "barcode": "3800010516518",
+    "name": "Rose And Pearl üz kremi",
+    "category": "Viplife",
+    "price": 8.0,
+    "costPrice": 4.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1941",
+    "barcode": "4811230023419",
+    "name": "Men Aspect üz geli",
+    "category": "Viplife",
+    "price": 7.0,
+    "costPrice": 2.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1940",
+    "barcode": "4811230024058",
+    "name": "Men aspect şampun",
+    "category": "Viplife",
+    "price": 9.0,
+    "costPrice": 3.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1939",
+    "barcode": "8680304585889",
+    "name": "Martin lion F90",
+    "category": "Viplife",
+    "price": 20.0,
+    "costPrice": 0.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1938",
+    "barcode": "8680304583243",
+    "name": "Martin lion H-29",
+    "category": "Viplife",
+    "price": 20.0,
+    "costPrice": 10.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1937",
+    "barcode": "6941472805875",
+    "name": "Matte lipliner dodaq qələmi",
+    "category": "Clavdio",
+    "price": 1.0,
+    "costPrice": 0.13,
+    "stock": 24,
+    "available": true
+  },
+  {
+    "sku": "1936",
+    "barcode": "6950064100120",
+    "name": "Huda beaut dodaq qələmi",
+    "category": "Clavdio",
+    "price": 1.5,
+    "costPrice": 0.25,
+    "stock": 12,
+    "available": true
+  },
+  {
+    "sku": "1935",
+    "barcode": "4690302772048",
+    "name": "faberlic expert 1.0 sac rengi 3282",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1934",
+    "barcode": "4690302772130",
+    "name": "faberlic expert 8.1 sac rengi 3352",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1933",
+    "barcode": "6885652864330",
+    "name": "Hədiyyə qutusu bantikli boz",
+    "category": "Qutu",
+    "price": 2.0,
+    "costPrice": 1.0,
+    "stock": 9,
+    "available": true
+  },
+  {
+    "sku": "1932",
+    "barcode": "3800010500456",
+    "name": "Viplife Küknar şampun",
+    "category": "Viplife",
+    "price": 4.5,
+    "costPrice": 2.65,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1931",
+    "barcode": "2039386425372",
+    "name": "Uşaq ətri hello kity flovver rococo",
+    "category": "Clavdio",
+    "price": 8.0,
+    "costPrice": 3.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1930",
+    "barcode": "6931638947419",
+    "name": "Limmensite+paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1929",
+    "barcode": "6931638952260",
+    "name": "Chanel Chance+paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1928",
+    "barcode": "693168947419",
+    "name": "My VVay +paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1927",
+    "barcode": "6931638952253",
+    "name": "miss anna +paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1926",
+    "barcode": "6931638947419",
+    "name": "Armani you+paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1925",
+    "barcode": "6913638947415",
+    "name": "Libra+paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1924",
+    "barcode": "4690302788247",
+    "name": "Dodaq boyası 41225",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1923",
+    "barcode": "4690302772062",
+    "name": "Faberlic Expert saç boya 7.1 3296",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 7,
+    "available": true
+  },
+  {
+    "sku": "1922",
+    "barcode": "4690302772192",
+    "name": "Faberlic Saç boyası 3355 9.16",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.21,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1921",
+    "barcode": "4650474024413",
+    "name": "Faberlic üz kremi 12194",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.03,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1920",
+    "barcode": "4650474022143",
+    "name": "faberlic vitamania duş geli 10321",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.25,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1919",
+    "barcode": "4690302743901",
+    "name": "Faberlic çiyələk 20005",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.1,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1918",
+    "barcode": "4650474021993",
+    "name": "faberlic bon journey duş geli 3583",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1917",
+    "barcode": "4650474021986",
+    "name": "faberlic bon journey duş geli 3587",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1916",
+    "barcode": "4650474022044",
+    "name": "faberlic bon journey duş geli 3584",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1915",
+    "barcode": "4690302742058",
+    "name": "Faberlic şampun 2915",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.1,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1914",
+    "barcode": "4650474035907",
+    "name": "Faberlic şampun 10374",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1913",
+    "barcode": "4690302616328",
+    "name": "Maxi mascara 5223",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1912",
+    "barcode": "4690302616335",
+    "name": "Volume mascara 5763",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.55,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1911",
+    "barcode": "4690302002510",
+    "name": "8 element 3202",
+    "category": "Faberlic",
+    "price": 25.0,
+    "costPrice": 14.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1910",
+    "barcode": "4690302416607",
+    "name": "Faberlic Lancelot 3240",
+    "category": "Faberlic",
+    "price": 25.0,
+    "costPrice": 14.44,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1909",
+    "barcode": "4650474016340",
+    "name": "Faberlic expert keratinli flyud 10400",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.03,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1908",
+    "barcode": "4690302744069",
+    "name": "faberlic umoo uşaqlar üçün 2824",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.44,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1907",
+    "barcode": "4690302744014",
+    "name": "faberlic umoo uşaqlar üçün 2881",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1906",
+    "barcode": "4690302744021",
+    "name": "faberlic umoo uşaqlar üçün 2882",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1905",
+    "barcode": "4650474008017",
+    "name": "Oriental gold maye sabun 30707",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1904",
+    "barcode": "6972011069601",
+    "name": "Lakocite men 100 ml",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 5.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1903",
+    "barcode": "6937372283530",
+    "name": "Euponic men 120 ml",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 5.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1902",
+    "barcode": "6936664300313",
+    "name": "Blue seudctian 100 ml",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 4.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1901",
+    "barcode": "2011187868336",
+    "name": "Oriflame Amber elixer bədən kremi 73574",
+    "category": "Viplife",
+    "price": 15.0,
+    "costPrice": 6.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1900",
+    "barcode": "2053369168797",
+    "name": "Oriflame Love potion bədən kremi 73322",
+    "category": "Viplife",
+    "price": 15.0,
+    "costPrice": 6.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1899",
+    "barcode": "4811230024195 4811230024430 4811230024249 4811230024218",
+    "name": "MODUM 550 ml",
+    "category": "Viplife",
+    "price": 8.0,
+    "costPrice": 4.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1898",
+    "barcode": "4650474043735",
+    "name": "Faberlic Hədiyyə zip paketi   781511",
+    "category": "Qutu",
+    "price": 1.0,
+    "costPrice": 0.6,
+    "stock": 18,
+    "available": true
+  },
+  {
+    "sku": "1897",
+    "barcode": "6972534469889 6900932353196",
+    "name": "Hədiyyə qutusu Uzun  25x18/13",
+    "category": "Qutu",
+    "price": 3.0,
+    "costPrice": 1.5,
+    "stock": 12,
+    "available": true
+  },
+  {
+    "sku": "1896",
+    "barcode": "2029008794399",
+    "name": "Böyük ölçü banti qutu",
+    "category": "Qutu",
+    "price": 6.0,
+    "costPrice": 2.5,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1895",
+    "barcode": "4690302740917",
+    "name": "Block Buster dezodorant 3657",
+    "category": "Faberlic",
+    "price": 5.5,
+    "costPrice": 3.9,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1894",
+    "barcode": "4650474038311",
+    "name": "Block Buster antiperesporant 8038",
+    "category": "Faberlic",
+    "price": 4.29,
+    "costPrice": 2.96,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1893",
+    "barcode": "4650474040291",
+    "name": "Block buster 7v1 üz kremi 12236",
+    "category": "Clavdio",
+    "price": 5.29,
+    "costPrice": 2.96,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1892",
+    "barcode": "4650474039288",
+    "name": "Block buster şampun duş geli  10388",
+    "category": "Faberlic",
+    "price": 7.9,
+    "costPrice": 5.33,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1891",
+    "barcode": "4650474023294",
+    "name": "İncognita 35 ml 3931",
+    "category": "Faberlic",
+    "price": 10.0,
+    "costPrice": 6.36,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1890",
+    "barcode": "4650474018207",
+    "name": "Mur Mur Moka 3080",
+    "category": "Faberlic",
+    "price": 30.0,
+    "costPrice": 16.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1889",
+    "barcode": "4650474042738",
+    "name": "Mur Mur Glamour 3739",
+    "category": "Faberlic",
+    "price": 30.0,
+    "costPrice": 16.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1888",
+    "barcode": "6800932359214",
+    "name": "Balaca bantik qutu",
+    "category": "Qutu",
+    "price": 3.0,
+    "costPrice": 1.9,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1887",
+    "barcode": "6922593254100",
+    "name": "Üstü şəffaf qutu qırmızı rəng",
+    "category": "Qutu",
+    "price": 1.5,
+    "costPrice": 0.8,
+    "stock": 12,
+    "available": true
+  },
+  {
+    "sku": "1885",
+    "barcode": "6905622001067",
+    "name": "Today 50 ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 0.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1884",
+    "barcode": "6921308501959",
+    "name": "Gloss Body Cosmetics (olivia)",
+    "category": "Clavdio",
+    "price": 18.0,
+    "costPrice": 0.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1883",
+    "barcode": "3700074939752",
+    "name": "Belle luxur  hamam seti",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 0.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1882",
+    "barcode": "8680304582529",
+    "name": "Martin lion F-13 Ralph Lauren Ralph",
+    "category": "Viplife",
+    "price": 20.0,
+    "costPrice": 12.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1881",
+    "barcode": "6942368220437",
+    "name": "Raf çəki tərəzi R.10036",
+    "category": "Elektronika",
+    "price": 15.0,
+    "costPrice": 7.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1880",
+    "barcode": "6974360828298",
+    "name": "kişi tumanı",
+    "category": "Clavdio",
+    "price": 4.5,
+    "costPrice": 2.8,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1879",
+    "barcode": "6978269750162",
+    "name": "KEQİVVEAR SAAT 7+1",
+    "category": "Elektronika",
+    "price": 22.0,
+    "costPrice": 10.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1878",
+    "barcode": "",
+    "name": "Colorful karaoke sound system model k12",
+    "category": "Elektronika",
+    "price": 16.0,
+    "costPrice": 8.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1877",
+    "barcode": "",
+    "name": "Animalamp cücə lampası",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.33,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1876",
+    "barcode": "",
+    "name": "kart kaşloku",
+    "category": "Clavdio",
+    "price": 2.0,
+    "costPrice": 0.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1875",
+    "barcode": "",
+    "name": "Saç darağı uşaq ulduz",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1874",
+    "barcode": "4321054560026",
+    "name": "Kosmtika çantası",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 8,
+    "available": true
+  },
+  {
+    "sku": "1873",
+    "barcode": "7002501690394",
+    "name": "Brainrot pillars",
+    "category": "Oyuncaqlar",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1872",
+    "barcode": "6931571047320",
+    "name": "Labubu",
+    "category": "Oyuncaqlar",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1871",
+    "barcode": "4895228621832",
+    "name": "Spider man",
+    "category": "Oyuncaqlar",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1870",
+    "barcode": "6941496201097 6970597185708  6988262560934 6941496201073 6975021496016 6988262560934",
+    "name": "Lego Oyuncaqlar",
+    "category": "Oyuncaqlar",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 7,
+    "available": true
+  },
+  {
+    "sku": "1869",
+    "barcode": "6971383630686",
+    "name": "Qaş darayan",
+    "category": "Clavdio",
+    "price": 2.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1868",
+    "barcode": "",
+    "name": "Kosmetika çantası bomsheel",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 2.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1867",
+    "barcode": "",
+    "name": "Kosmetika çantası Victoria Secret",
+    "category": "Clavdio",
+    "price": 4.5,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1866",
+    "barcode": "6976895771650",
+    "name": "Note primer",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1865",
+    "barcode": "6976895772275",
+    "name": "Note Tonal krem",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.33,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1864",
+    "barcode": "6976895771513",
+    "name": "Note Tonal krem",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1863",
+    "barcode": "",
+    "name": "Qram ətirlər code 35",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 1.81,
+    "stock": 36,
+    "available": true
+  },
+  {
+    "sku": "1862",
+    "barcode": "",
+    "name": "Qram ətirlər code 36",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.0,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1861",
+    "barcode": "6971204786905",
+    "name": "Bluser highlighter",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1860",
+    "barcode": "9690504021864",
+    "name": "Rnxland 150 ml",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1859",
+    "barcode": "8696630123121",
+    "name": "Rexol antiperesporant 200 ml",
+    "category": "Clavdio",
+    "price": 3.5,
+    "costPrice": 1.6,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1858",
+    "barcode": "4690302745066",
+    "name": "Faberlic intim krem",
+    "category": "Faberlic",
+    "price": 5.0,
+    "costPrice": 3.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1857",
+    "barcode": "4690302797676",
+    "name": "Faberlic intim lublikant 12118",
+    "category": "Faberlic",
+    "price": 5.3,
+    "costPrice": 2.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1856",
+    "barcode": "4690302147839",
+    "name": "Faberlic intim dezdorant 1628",
+    "category": "Faberlic",
+    "price": 5.3,
+    "costPrice": 3.6,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1855",
+    "barcode": "",
+    "name": "Kiprik dənədən 12mm",
+    "category": "Clavdio",
+    "price": 1.8,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1854",
+    "barcode": "8696630137593",
+    "name": "Favvaris sprey dezodorant",
+    "category": "Clavdio",
+    "price": 3.5,
+    "costPrice": 1.6,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1853",
+    "barcode": "4630017970667",
+    "name": "Titan gel",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 5.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1852",
+    "barcode": "2038201831367",
+    "name": "Mery key Hd coverage liquid foundation",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1851",
+    "barcode": "4650474005849",
+    "name": "Faberlic misilyar su 3673",
+    "category": "Faberlic",
+    "price": 6.5,
+    "costPrice": 4.8,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1850",
+    "barcode": "4650474035990",
+    "name": "Faberlic misilyar su 12500",
+    "category": "Faberlic",
+    "price": 6.5,
+    "costPrice": 4.8,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1849",
+    "barcode": "8025272603911",
+    "name": "Kiko gloss",
+    "category": "Clavdio",
+    "price": 4.5,
+    "costPrice": 1.6,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1848",
+    "barcode": "1623",
+    "name": "Jev Mavi tuş",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 2.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1847",
+    "barcode": "",
+    "name": "Faberlic 6350",
+    "category": "Faberlic",
+    "price": 12.0,
+    "costPrice": 6.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1846",
+    "barcode": "8690604092857 8690604038749 8690604093410 8690604468799",
+    "name": "Flormar deorativ kosmetika",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1845",
+    "barcode": "6956637709509",
+    "name": "Eyeliner pencil lameila",
+    "category": "Clavdio",
+    "price": 1.5,
+    "costPrice": 0.3,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1844",
+    "barcode": "4650474024215",
+    "name": "faberlic mavi tuş",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 2.6,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1843",
+    "barcode": "4690302736019",
+    "name": "Layner 55986",
+    "category": "Clavdio",
+    "price": 5.5,
+    "costPrice": 4.09,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1842",
+    "barcode": "6976895773814",
+    "name": "Shecllam mascara",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.5,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1841",
+    "barcode": "2008663122631",
+    "name": "Romantic Matte las princess mascara essense",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1840",
+    "barcode": "",
+    "name": "Million Pauline concealer",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1839",
+    "barcode": "6905645577648 6905645578034 6905645577655 6905645577013",
+    "name": "Miss Tais qələmlər",
+    "category": "Clavdio",
+    "price": 2.5,
+    "costPrice": 0.5,
+    "stock": 8,
+    "available": true
+  },
+  {
+    "sku": "1838",
+    "barcode": "2054291606487",
+    "name": "Qaş sabitləyici bonita chıca",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1837",
+    "barcode": "6932511224696",
+    "name": "Anti Freckle ləkə çil kremi",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1836",
+    "barcode": "6915567032057",
+    "name": "Tuş mascara catalina avley",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1835",
+    "barcode": "4650474042493",
+    "name": "Faberlic Tuş mascara Say bonjour 56876",
+    "category": "Faberlic",
+    "price": 5.0,
+    "costPrice": 3.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1834",
+    "barcode": "4650474021436",
+    "name": "Faberlic Tuş mascara macroscopic 56796",
+    "category": "Faberlic",
+    "price": 5.0,
+    "costPrice": 2.6,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1833",
+    "barcode": "4650474036799",
+    "name": "Faberlic Tuş mascara 56877",
+    "category": "Faberlic",
+    "price": 5.0,
+    "costPrice": 3.6,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1832",
+    "barcode": "6971605285717",
+    "name": "Yara layner",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1831",
+    "barcode": "2013820199623",
+    "name": "Sky high tuş",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1830",
+    "barcode": "6903645848164",
+    "name": "Meybelin mascara",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 0.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1829",
+    "barcode": "695848558972 697165285700",
+    "name": "Yara Rəngli tuş",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1828",
+    "barcode": "6926641030548",
+    "name": "Svvet beauty sponc set  4 lü",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1827",
+    "barcode": "6926641009575",
+    "name": "Svvet beauty fırça seti",
+    "category": "Clavdio",
+    "price": 5.2,
+    "costPrice": 3.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1826",
+    "barcode": "6923564610048",
+    "name": "Manne Mei sponc",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1825",
+    "barcode": "6757651253302",
+    "name": "Dırnaq kusaçka",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.6,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1824",
+    "barcode": "2046992260938",
+    "name": "Ürək qablı sponc",
+    "category": "Clavdio",
+    "price": 2.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1823",
+    "barcode": "2059698358632",
+    "name": "Kyanite cosmetics rumyana (ənlik)",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1822",
+    "barcode": "6972285324833",
+    "name": "Topcolor",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1821",
+    "barcode": "",
+    "name": "Dodo ten palet 8",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1820",
+    "barcode": "3348901693080",
+    "name": "Dior ten palet seti 9 rəng",
+    "category": "Clavdio",
+    "price": 13.0,
+    "costPrice": 4.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1819",
+    "barcode": "6928001842396",
+    "name": "Donkey Milk tonal krem",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1818",
+    "barcode": "6921497151010",
+    "name": "Jev 28 color ten palet dəsti",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1817",
+    "barcode": "6915567880542",
+    "name": "Mak oygen fixture",
+    "category": "Clavdio",
+    "price": 5.5,
+    "costPrice": 3.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1816",
+    "barcode": "6972285324093",
+    "name": "contour DoDo girl",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1815",
+    "barcode": "6974772948553",
+    "name": "Jomtam primer",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 2.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1814",
+    "barcode": "6972857376581 6972857376581 6972857376581",
+    "name": "Huda Beauty Snails kuşon tonal krem",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1813",
+    "barcode": "6971053493535 27UD4XÜ0008430437",
+    "name": "Shegllam tonal krem",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 2.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1812",
+    "barcode": "6976895774354",
+    "name": "Shecllam primer",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 3.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1811",
+    "barcode": "6974772949635",
+    "name": "Bio Aqua toner",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1810",
+    "barcode": "6971764193106",
+    "name": "Kaliya Beauty primer",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1809",
+    "barcode": "6905624280170",
+    "name": "Mak tonal krem",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1808",
+    "barcode": "6926633601299",
+    "name": "Kaqiya color velvet touch",
+    "category": "Clavdio",
+    "price": 7.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1807",
+    "barcode": "6998862025016",
+    "name": "Mac Studio fix tonal krem",
+    "category": "Clavdio",
+    "price": 7.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1806",
+    "barcode": "3348901577472",
+    "name": "Dior Forever tonal krem",
+    "category": "Clavdio",
+    "price": 18.0,
+    "costPrice": 4.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1805",
+    "barcode": "607845064343",
+    "name": "Nars tonal rem a class",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 3.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1804",
+    "barcode": "027131934943",
+    "name": "Estee Lauder tonal krem oratti",
+    "category": "Clavdio",
+    "price": 18.0,
+    "costPrice": 3.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1803",
+    "barcode": "6915567222960",
+    "name": "Yara Tonal krem",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 2.4,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1802",
+    "barcode": "8690131773991 8690131773915",
+    "name": "Farmaci BB v CC",
+    "category": "Clavdio",
+    "price": 6.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1801",
+    "barcode": "6926641012995",
+    "name": "Svveet Beauty fırça seti",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1800",
+    "barcode": "6972547650823",
+    "name": "Ruby Face fırça seti",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1799",
+    "barcode": "6905612580046",
+    "name": "Love Face tonal krem 02",
+    "category": "Clavdio",
+    "price": 6.0,
+    "costPrice": 1.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1798",
+    "barcode": "6975649920238 6975649920238 6975649920214 6975649920214",
+    "name": "Yara haylayter rumyana",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 10,
+    "available": true
+  },
+  {
+    "sku": "1797",
+    "barcode": "4690302596590",
+    "name": "Faberic Love Şampun 2731",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1796",
+    "barcode": "8680304584592",
+    "name": "Martin Lion F-69 chanel chance tendere",
+    "category": "Viplife",
+    "price": 35.0,
+    "costPrice": 12.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1795",
+    "barcode": "8680304587180",
+    "name": "Martin Lion U-30 molecule 02",
+    "category": "Viplife",
+    "price": 35.0,
+    "costPrice": 12.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1794",
+    "barcode": "4690302588960",
+    "name": "Desirable 3083 30 ml",
+    "category": "Faberlic",
+    "price": 10.2,
+    "costPrice": 6.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1793",
+    "barcode": "4690302617158",
+    "name": "Faberlic Mur Mur 3086",
+    "category": "Faberlic",
+    "price": 20.0,
+    "costPrice": 14.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1792",
+    "barcode": "4690302785147",
+    "name": "Alchemix 3300",
+    "category": "Faberlic",
+    "price": 18.0,
+    "costPrice": 10.66,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1791",
+    "barcode": "4690302767440",
+    "name": "Kaori 3108",
+    "category": "Faberlic",
+    "price": 24.0,
+    "costPrice": 12.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1790",
+    "barcode": "4690302767464",
+    "name": "Kaori Bamboo 3055",
+    "category": "Faberlic",
+    "price": 24.0,
+    "costPrice": 7.7,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1789",
+    "barcode": "6291107860497",
+    "name": "Fresco üz əl bədən krem lasyon",
+    "category": "Clavdio",
+    "price": 4.8,
+    "costPrice": 1.0,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1788",
+    "barcode": "2029839317774",
+    "name": "Faberlic epert diş məcunu 3874",
+    "category": "Faberlic",
+    "price": 3.5,
+    "costPrice": 0.51,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1787",
+    "barcode": "4811230024744",
+    "name": "modum qırış əleyinə əl kremi",
+    "category": "Viplife",
+    "price": 5.0,
+    "costPrice": 2.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1786",
+    "barcode": "4811230024713",
+    "name": "Modum ayaq kremi",
+    "category": "Viplife",
+    "price": 5.0,
+    "costPrice": 2.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1785",
+    "barcode": "4811230025642",
+    "name": "modum dobule2collagen (primer)",
+    "category": "Viplife",
+    "price": 9.0,
+    "costPrice": 2.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1784",
+    "barcode": "4811230018439",
+    "name": "Modum gecə remi güclü nəmləndirmə",
+    "category": "Viplife",
+    "price": 6.0,
+    "costPrice": 2.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1783",
+    "barcode": "4690302787899",
+    "name": "24 k pure gold 3676",
+    "category": "Faberlic",
+    "price": 5.0,
+    "costPrice": 1.03,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1782",
+    "barcode": "4650474019525",
+    "name": "Faberlic bərk sabun Spring beauty 3593",
+    "category": "Faberlic",
+    "price": 3.0,
+    "costPrice": 1.77,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1781",
+    "barcode": "799439313934",
+    "name": "Dexe saç qaraldan şampun (qara)",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 2.8,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1780",
+    "barcode": "4690302738853",
+    "name": "block buster 35 ml 3277",
+    "category": "Faberlic",
+    "price": 10.2,
+    "costPrice": 6.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1779",
+    "barcode": "4690302416485",
+    "name": "celsus 35 ml 3247",
+    "category": "Faberlic",
+    "price": 10.2,
+    "costPrice": 6.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1778",
+    "barcode": "6976216082991 6976216081987 6976216081970 6976216082021 6976216081994",
+    "name": "yara 20 ml roll",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 21,
+    "available": true
+  },
+  {
+    "sku": "1777",
+    "barcode": "2011218137189",
+    "name": "Bomsell Nabor Ətir+ Bədən spreyi",
+    "category": "Clavdio",
+    "price": 23.0,
+    "costPrice": 10.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1776",
+    "barcode": "6974370525958",
+    "name": "Coralina Herera La Bomba 30 ml",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1775",
+    "barcode": "6974370521165 6974370521189 6974370521134 6976216089860 6974370521165 6974370521189",
+    "name": "Yara Lattafa A calass cd38",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1774",
+    "barcode": "6931638947419",
+    "name": "bombshell + paket",
+    "category": "Clavdio",
+    "price": 16.0,
+    "costPrice": 7.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1773",
+    "barcode": "6931638946351",
+    "name": "eclat depreg + paket",
+    "category": "Clavdio",
+    "price": 16.0,
+    "costPrice": 7.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1772",
+    "barcode": "6931638947419",
+    "name": "delina + paket",
+    "category": "Clavdio",
+    "price": 16.0,
+    "costPrice": 7.5,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1771",
+    "barcode": "6913638947415",
+    "name": "narciso rodrigez poudree +paket",
+    "category": "Clavdio",
+    "price": 25.0,
+    "costPrice": 7.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1770",
+    "barcode": "6936664306490",
+    "name": "Bacarat rouge 504",
+    "category": "Clavdio",
+    "price": 13.0,
+    "costPrice": 5.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1769",
+    "barcode": "6972011069700",
+    "name": "Pure Black For Men",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.6,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1768",
+    "barcode": "6901451441012",
+    "name": "Chastity",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1767",
+    "barcode": "6936664346748",
+    "name": "My VVay",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 3.25,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1766",
+    "barcode": "6934562350140",
+    "name": "My Burberry her",
+    "category": "Clavdio",
+    "price": 18.0,
+    "costPrice": 8.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1765",
+    "barcode": "6956321609207",
+    "name": "My Burberry orginal dubai",
+    "category": "Clavdio",
+    "price": 30.0,
+    "costPrice": 12.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1764",
+    "barcode": "6905886880132",
+    "name": "Orfleme Lucia A class",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1763",
+    "barcode": "6936664300597",
+    "name": "YLS libre flaunt",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1762",
+    "barcode": "6936664350622 6936664362885 6936664367842 6936664365848 6936664358291 6936664331850",
+    "name": "30 ml dubai clavdio",
+    "category": "Clavdio",
+    "price": 6.0,
+    "costPrice": 2.4,
+    "stock": 8,
+    "available": true
+  },
+  {
+    "sku": "1761",
+    "barcode": "6936535801116",
+    "name": "Narciso Rodrigez black",
+    "category": "Clavdio",
+    "price": 19.0,
+    "costPrice": 8.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1760",
+    "barcode": "6936664330617",
+    "name": "Narciso Rodrigez in  red",
+    "category": "Clavdio",
+    "price": 19.0,
+    "costPrice": 8.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1759",
+    "barcode": "6976216084889 6976216084872",
+    "name": "club de nuit",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.5,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1758",
+    "barcode": "693163917801",
+    "name": "Eclat depreg",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.75,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1757",
+    "barcode": "6976216087729",
+    "name": "teriaq dubai a class",
+    "category": "Clavdio",
+    "price": 12.0,
+    "costPrice": 5.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1756",
+    "barcode": "6904818900498",
+    "name": "Versace Eros Sport",
+    "category": "Clavdio",
+    "price": 15.0,
+    "costPrice": 7.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1755",
+    "barcode": "6934562350034",
+    "name": "9AM Rebel dubai parfüm",
+    "category": "Clavdio",
+    "price": 45.0,
+    "costPrice": 14.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1754",
+    "barcode": "6935615620258",
+    "name": "Aventus duxu orginal dubay",
+    "category": "Clavdio",
+    "price": 45.0,
+    "costPrice": 15.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1753",
+    "barcode": "6920332706118",
+    "name": "Lacoste oratti",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1752",
+    "barcode": "6920332706187",
+    "name": "Polo usp oratti",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1751",
+    "barcode": "69762160842476976216084346 6976216084353",
+    "name": "Bədən spreyi 90 ml oratti",
+    "category": "Clavdio",
+    "price": 3.3,
+    "costPrice": 1.8,
+    "stock": 9,
+    "available": true
+  },
+  {
+    "sku": "1750",
+    "barcode": "6931638938691 6931638949734 6931638945729 6931638934341 6931638949871",
+    "name": "Bədən spreyi ideal collection",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 3.3,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1749",
+    "barcode": "4806539738669  6976216080706 6976216080874 6976216080898 6976216083899 6976216080751 6976216083899",
+    "name": "Bədən spreyi 250 ml oratti",
+    "category": "Clavdio",
+    "price": 6.0,
+    "costPrice": 3.8,
+    "stock": 6,
+    "available": true
+  },
+  {
+    "sku": "1748",
+    "barcode": "4650474016265",
+    "name": "faberlic saç maskası 10343",
+    "category": "Faberlic",
+    "price": 19.19,
+    "costPrice": 5.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1747",
+    "barcode": "6932511232974 6932511232981 6932511232998 6932511233025 6932511232974 6932511232981 6932511233018",
+    "name": "Dissar bərk sabun qara",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1746",
+    "barcode": "8699182383159 8699182383166",
+    "name": "Dr sona antiperesporant",
+    "category": "Viplife",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1745",
+    "barcode": "3600523741380",
+    "name": "loreal antiperesporant",
+    "category": "Clavdio",
+    "price": 5.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1744",
+    "barcode": "4690302729189",
+    "name": "botanica şampun 1272",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.33,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1743",
+    "barcode": "4690302729073",
+    "name": "Botanica şampun 7770",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.33,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1742",
+    "barcode": "4690302593322",
+    "name": "Faberlic duş geli botanica apple 2549",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1741",
+    "barcode": "4690302745165",
+    "name": "Faberlic duş gei pineapple lime 2878",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.25,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1740",
+    "barcode": "4690302745141",
+    "name": "Faberlic duş geli mango papatya 2876",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.25,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1739",
+    "barcode": "8696630151315",
+    "name": "lady bella zerli beden spreyi",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 2.2,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1738",
+    "barcode": "8665192105524 8665192105531 8697420536657",
+    "name": "oriflovers beden spreyi",
+    "category": "Clavdio",
+    "price": 4.0,
+    "costPrice": 1.0,
+    "stock": 8,
+    "available": true
+  },
+  {
+    "sku": "1736",
+    "barcode": "2035683830666",
+    "name": "farmasi saatli nabor",
+    "category": "Clavdio",
+    "price": 24.0,
+    "costPrice": 14.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1735",
+    "barcode": "4650474015534",
+    "name": "faberlic ev etri antistres 30333",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1734",
+    "barcode": "4690302784751",
+    "name": "faberlic qara mur mur 3068",
+    "category": "Faberlic",
+    "price": 31.19,
+    "costPrice": 14.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1733",
+    "barcode": "4690302798697",
+    "name": "faberlic expert plus intim gel 2033",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1732",
+    "barcode": "4690302099558",
+    "name": "faberlic storie intim gel 8721",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1731",
+    "barcode": "4690302099565",
+    "name": "faberlic storie intim gel 8722",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1730",
+    "barcode": "4650474024529",
+    "name": "faberlic aromio etirli mist 13010",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1729",
+    "barcode": "4650474035259",
+    "name": "faberlic Aromio sac beden mist 13014",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1728",
+    "barcode": "4650474024567",
+    "name": "faberlic Aromio etirli mist sac beden ucun 13011",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1727",
+    "barcode": "4690302760755",
+    "name": "faberlic aventures  uz qirmaqcun gel 2962",
+    "category": "Faberlic",
+    "price": 3.4,
+    "costPrice": 4.8,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1726",
+    "barcode": "4690302772093",
+    "name": "faberlic expert 8.01 sac rengi 3299",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1725",
+    "barcode": "4690302772055",
+    "name": "faberlic expert 7.0 sac rengi 3295",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1724",
+    "barcode": "4690302772284",
+    "name": "faberlic expert 6.0 sac rengi 3293",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1723",
+    "barcode": "4690302772208",
+    "name": "faberlic expert 5.0 sac rengi 3289",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1722",
+    "barcode": "4690302772161",
+    "name": "faberlic expert 4.05 sac rengi 3287",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1721",
+    "barcode": "4690302772109",
+    "name": "faberlic expert 3.0 sac rengi  3283",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.63,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1720",
+    "barcode": "4690302744199",
+    "name": "faberlic balli diş pastasi 20000",
+    "category": "Faberlic",
+    "price": 2.89,
+    "costPrice": 2.14,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1719",
+    "barcode": "4690302744205",
+    "name": "faberlic diş pastasi ii qat 20001",
+    "category": "Faberlic",
+    "price": 2.89,
+    "costPrice": 2.14,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1718",
+    "barcode": "4690302795535",
+    "name": "faberlic  el kremi makadamiya yagi ile 12027",
+    "category": "Faberlic",
+    "price": 2.89,
+    "costPrice": 2.14,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1717",
+    "barcode": "4690302795566",
+    "name": "faberlic  el kremi arpali 12227",
+    "category": "Faberlic",
+    "price": 2.89,
+    "costPrice": 2.14,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1716",
+    "barcode": "4690302795542",
+    "name": "Faberlic balli ayaq kremi berpa 12117",
+    "category": "Faberlic",
+    "price": 2.9,
+    "costPrice": 2.14,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1715",
+    "barcode": "4690302779535",
+    "name": "faberlic sac spreyi 17in1   20010",
+    "category": "Faberlic",
+    "price": 5.29,
+    "costPrice": 3.92,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1714",
+    "barcode": "4690302120344",
+    "name": "faberlic ayaq kremi 1696",
+    "category": "Faberlic",
+    "price": 2.4,
+    "costPrice": 1.77,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1713",
+    "barcode": "4690302733216",
+    "name": "faberlic ayaq kremi antiperspirant 1642",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1712",
+    "barcode": "4650474028428",
+    "name": "faberlic diş pastasi kislorodnaya 3876",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1711",
+    "barcode": "4650474022310",
+    "name": "faberlic diş pastasi kislorodnaya 3882",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1710",
+    "barcode": "4650474016265",
+    "name": "faberlic sac ucun maska 6ededli  10343",
+    "category": "Faberlic",
+    "price": 19.19,
+    "costPrice": 14.21,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1709",
+    "barcode": "4650474004606",
+    "name": "faberlic diş fircasi 910613",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1708",
+    "barcode": "4650474004620",
+    "name": "faberlic diş fircasi 910615",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1707",
+    "barcode": "4690302768768",
+    "name": "faberlic sac ucun biberli maska 3380",
+    "category": "Faberlic",
+    "price": 5.7,
+    "costPrice": 4.21,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1706",
+    "barcode": "4650474035952",
+    "name": "faberlic sac spreyi m1037okemlendirme",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1705",
+    "barcode": "4650474035938",
+    "name": "faberlic balzam  berpa 10375",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.18,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1704",
+    "barcode": "4650474035853",
+    "name": "Faberlic şampun 2in1 berpa ve uzanma 10371",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1703",
+    "barcode": "4650474035891",
+    "name": "Faberlic şampun guc  10373",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1702",
+    "barcode": "4650474035846",
+    "name": "Faberlic şampun 2in1 guc ve parilti 10370",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1701",
+    "barcode": "4650474035914",
+    "name": "Faberlic botanika şampun mokemlendirici 10372",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.44,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1700",
+    "barcode": "3800010502382",
+    "name": "viplife el ayaq kremi",
+    "category": "Viplife",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1699",
+    "barcode": "3800010502450",
+    "name": "vip life qidalandirici krem",
+    "category": "Viplife",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1698",
+    "barcode": "6985948513833 6978292080021",
+    "name": "viplife e spf90 tubik",
+    "category": "Viplife",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 7,
+    "available": true
+  },
+  {
+    "sku": "1697",
+    "barcode": "6973964131209",
+    "name": "Donkey milk agardici sprey spf90",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1696",
+    "barcode": "6975242600209",
+    "name": "Donkey milk agardici krem",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1695",
+    "barcode": "4585795648348",
+    "name": "Donkey milk agardici krem tubik",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1694",
+    "barcode": "6928001841320 6928001841313",
+    "name": "Donkey milk agardici krem",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1693",
+    "barcode": "6947440630715 6947440630715 6947440630715",
+    "name": "donkey milk agardici krem",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1692",
+    "barcode": "6947440630722 6947440630722 6947440630722",
+    "name": "donkey milk agardici krem",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 11,
+    "available": true
+  },
+  {
+    "sku": "1689",
+    "barcode": "4650062123191 4650062121036 4650062123221 4650062123214",
+    "name": "samiy sok el kremi",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 16,
+    "available": true
+  },
+  {
+    "sku": "1688",
+    "barcode": "4650062122859 4650062123320 4650062123351",
+    "name": "samiy sok duş geli",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 8,
+    "available": true
+  },
+  {
+    "sku": "1687",
+    "barcode": "4690302757533",
+    "name": "Faberlic balli qidalandirici şampun 2920",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.1,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1686",
+    "barcode": "4690302795740",
+    "name": "Faberlic sac tokulmesine qarşi şampun 10319",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 2.94,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1685",
+    "barcode": "4690302742041",
+    "name": "Faberlic krapiva sac mohkemlendirici şampun 2914",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.1,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1684",
+    "barcode": "4690302743895",
+    "name": "Faberlic sari gul duş geli 20003",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 1.7,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1683",
+    "barcode": "4650474018238",
+    "name": "Faberlic alma duş geli 20009",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.1,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1682",
+    "barcode": "4650474015312",
+    "name": "Faberlic smarodina duş geli 20007",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 1.7,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1681",
+    "barcode": "4650474005351",
+    "name": "faberlic 2in1 uz kremi 12086",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.03,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1680",
+    "barcode": "4650474024796",
+    "name": "faberlic spf50  leto",
+    "category": "Faberlic",
+    "price": 14.4,
+    "costPrice": 9.6,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1679",
+    "barcode": "4690302784485",
+    "name": "faberlic expert 12034",
+    "category": "Faberlic",
+    "price": 10.5,
+    "costPrice": 7.77,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1678",
+    "barcode": "5904726460344",
+    "name": "faberlic 8element 1312",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 4.3,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1677",
+    "barcode": "4690302785727",
+    "name": "faberlic oxilogy nemlendirici 3671",
+    "category": "Faberlic",
+    "price": 2.9,
+    "costPrice": 2.14,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1676",
+    "barcode": "4690302786359",
+    "name": "faberlic oxiology skrab 3689",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1674",
+    "barcode": "4650474007942",
+    "name": "faberlic skin nemlendirici krem 12075",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1675",
+    "barcode": "4690302762285",
+    "name": "faberlic kollagen gunduz kremi 1381",
+    "category": "Faberlic",
+    "price": 7.2,
+    "costPrice": 5.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1673",
+    "barcode": "2077012824441",
+    "name": "aventus kişi nabor qutu",
+    "category": "Faberlic",
+    "price": 45.0,
+    "costPrice": 33.0,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1672",
+    "barcode": "4811230024652  4811230024638 4811230024645 4811230026380",
+    "name": "viplife modum kremler",
+    "category": "Viplife",
+    "price": 6.0,
+    "costPrice": 2.0,
+    "stock": 10,
+    "available": true
+  },
+  {
+    "sku": "1671",
+    "barcode": "4650474023508",
+    "name": "Faberlic antiperesporant ideo 3617",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1670",
+    "barcode": "4650474023492",
+    "name": "Faberlic antiperesporant vvomen 3616",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1669",
+    "barcode": "4690302631543",
+    "name": "Faberlic antiperesporant vvomen 2590",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1668",
+    "barcode": "6930131678387",
+    "name": "marmasi ulguclu dest",
+    "category": "Clavdio",
+    "price": 20.0,
+    "costPrice": 12.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1667",
+    "barcode": "4690302631567",
+    "name": "Faberlic antiperesporant ideo vvomen 2592",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1666",
+    "barcode": "4690302631550",
+    "name": "Faberlic antiperesporant ideo vvomen 2591",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1665",
+    "barcode": "4690302631574",
+    "name": "Faberlic antiperesporant ideo men 2593",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1664",
+    "barcode": "4690302733254",
+    "name": "Faberlic 8 element balzam 8139",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1663",
+    "barcode": "4690302733261",
+    "name": "Faberlic 8 element teraş geli",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.81,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1662",
+    "barcode": "4690302799786",
+    "name": "Faberlic antiperesporant 8element 6821",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1661",
+    "barcode": "4690302004521",
+    "name": "faberlic 8 element dezodrant",
+    "category": "Faberlic",
+    "price": 5.3,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1660",
+    "barcode": "4690302757397",
+    "name": "faberlic 8element teraş kopuk 6801",
+    "category": "Faberlic",
+    "price": 8.4,
+    "costPrice": 6.21,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1659",
+    "barcode": "6920332706088",
+    "name": "kirke etir 65ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.0,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1658",
+    "barcode": "4690302800413",
+    "name": "faberlic 8 element  10366",
+    "category": "Faberlic",
+    "price": 12.0,
+    "costPrice": 8.88,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1657",
+    "barcode": "4690302800420",
+    "name": "faberlic 8  element  10367",
+    "category": "Faberlic",
+    "price": 12.0,
+    "costPrice": 8.88,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1656",
+    "barcode": "4650474024581",
+    "name": "faberlic bon journey mist 12167",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1655",
+    "barcode": "4650474024604",
+    "name": "faberlic bon journey 12169",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1654",
+    "barcode": "4650474024598",
+    "name": "faberlic bon journey 12168",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1653",
+    "barcode": "4690302785222",
+    "name": "faberlic vitamania mist 12013",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1652",
+    "barcode": "6920332706354",
+    "name": "trussari qadin 65ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1651",
+    "barcode": "69316391701",
+    "name": "eglak d erpece 55ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1650",
+    "barcode": "4650474009960",
+    "name": "Faberlic antiperesporant la creme 8325",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1649",
+    "barcode": "4650474009984",
+    "name": "Faberlic antiperesporant la creme 3538",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1648",
+    "barcode": "4650474009977",
+    "name": "Faberlic antiperesporantla creme 3534",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1647",
+    "barcode": "4650474009991",
+    "name": "Faberlic antiperesporan la creme 3551",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1646",
+    "barcode": "4650474009694",
+    "name": "faberlic la creme beden kremi 12145",
+    "category": "Faberlic",
+    "price": 5.3,
+    "costPrice": 3.92,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1645",
+    "barcode": "4650474009717",
+    "name": "faberlic la creme beden kremi 12146",
+    "category": "Faberlic",
+    "price": 5.3,
+    "costPrice": 3.29,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1644",
+    "barcode": "4690302361198",
+    "name": "Faberlic beauty cafe etir 3022",
+    "category": "Faberlic",
+    "price": 10.5,
+    "costPrice": 6.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1643",
+    "barcode": "4690302740849",
+    "name": "faberlic vitamania mist 2911",
+    "category": "Faberlic",
+    "price": 3.2,
+    "costPrice": 2.29,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1642",
+    "barcode": "4690302798444",
+    "name": "faberlic vitamania gel skrab 8903",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1641",
+    "barcode": "4690302745134",
+    "name": "faberlic vitamania duş  geli 2875",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.25,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1640",
+    "barcode": "6920332706330",
+    "name": "arbani si 65ml etir",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1639",
+    "barcode": "4690302785109",
+    "name": "faberlic okenum mist 12020",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 2.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1638",
+    "barcode": "6982546963572",
+    "name": "versace kristal 50ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.5,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1637",
+    "barcode": "6931638918761",
+    "name": "evadense qadin etri 55ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.5,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1636",
+    "barcode": "4650474038946",
+    "name": "faberlic mur mur el kremi 3835",
+    "category": "Faberlic",
+    "price": 2.5,
+    "costPrice": 1.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1635",
+    "barcode": "6920332706361",
+    "name": "Trussari qadin etri 65ml",
+    "category": "Clavdio",
+    "price": 10.0,
+    "costPrice": 2.0,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1634",
+    "barcode": "4690302755904",
+    "name": "faberlic vitamania berk sabun 2849",
+    "category": "Faberlic",
+    "price": 2.6,
+    "costPrice": 1.92,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1633",
+    "barcode": "4690302768454",
+    "name": "faberlic vitamania qarpuz maye sabun 3381",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1632",
+    "barcode": "4650474010058",
+    "name": "faberlic la creme badam maye sabun 3547",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1631",
+    "barcode": "4650474010072",
+    "name": "faberlic la creme ciyelek maye sabun 3550",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1630",
+    "barcode": "4650474010010",
+    "name": "Faberlic la creme arxideya maye sabun 8324",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.33,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1629",
+    "barcode": "4650474010034",
+    "name": "Faberlic la creme şaftali maye sabun 3537",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1628",
+    "barcode": "4650474010041",
+    "name": "faberlic la kreme badam duş geli 3539",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1627",
+    "barcode": "4650474010003",
+    "name": "faberlic la kreme arxideya duş geli  8322",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.33,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1626",
+    "barcode": "4650474010065",
+    "name": "faberlic la kreme ciyelek duş geli 3548",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1625",
+    "barcode": "4650474010027",
+    "name": "faberlic  la kreme şaftali duş geli 3536",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1624",
+    "barcode": "4690302004255",
+    "name": "faberlic kaori duş geli 8114",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1623",
+    "barcode": "4690302756536",
+    "name": "faberlic mur mur duş geli 88619",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1622",
+    "barcode": "4690302772932",
+    "name": "faberlic valkyrie  duş geli 88618",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1621",
+    "barcode": "4690302004262",
+    "name": "faberlic donna felice duş geli 8115",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1620",
+    "barcode": "4690302387761",
+    "name": "Faberlic beauty cafe duş geli 8104",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1619",
+    "barcode": "4690302726188",
+    "name": "faberlic mur mur dezodrant 3522",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1618",
+    "barcode": "4690302726195",
+    "name": "faberlic valkyrie dezodrant 3523",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1617",
+    "barcode": "4690302004477",
+    "name": "Faberlic beauty cafe  dezodrant  3501",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1616",
+    "barcode": "4690302154769",
+    "name": "faberlic donna felice dezodrant 3511",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1615",
+    "barcode": "4690302593513",
+    "name": "Faberlic beauty cafe dezodrant 3513",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1614",
+    "barcode": "4650474039318",
+    "name": "faberlic zima uz el beden ucun 12175",
+    "category": "Faberlic",
+    "price": 5.4,
+    "costPrice": 4.44,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1613",
+    "barcode": "4650474019525",
+    "name": "faberlic etirli berk sabun 3593",
+    "category": "Faberlic",
+    "price": 2.4,
+    "costPrice": 1.77,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1611",
+    "barcode": "4650474038595",
+    "name": "Faberlic beauty cafe el kremi 12216",
+    "category": "Faberlic",
+    "price": 2.9,
+    "costPrice": 0.03,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1610",
+    "barcode": "4650474038588",
+    "name": "Faberlic beauty cafe el kremi  12218",
+    "category": "Faberlic",
+    "price": 2.9,
+    "costPrice": 0.03,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1609",
+    "barcode": "4650474038618",
+    "name": "Faberlic beauty cafe el kremi 12219",
+    "category": "Faberlic",
+    "price": 2.9,
+    "costPrice": 2.14,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1608",
+    "barcode": "4650474038571",
+    "name": "faberlic i love vvinter sac maskasi 10356",
+    "category": "Faberlic",
+    "price": 4.7,
+    "costPrice": 3.47,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1607",
+    "barcode": "4650474038373",
+    "name": "faberlic vvinter el kremi 12174",
+    "category": "Faberlic",
+    "price": 2.8,
+    "costPrice": 2.07,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1606",
+    "barcode": "4650474038366",
+    "name": "faberlic i love vvinter el kremi 12173",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1605",
+    "barcode": "4650474038601",
+    "name": "faberlic beden mist  12217",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1604",
+    "barcode": "4650474038625",
+    "name": "faberlic beden mist 12221",
+    "category": "Faberlic",
+    "price": 3.6,
+    "costPrice": 2.66,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1603",
+    "barcode": "4690302006471",
+    "name": "faberlic dezodrant 3504",
+    "category": "Faberlic",
+    "price": 4.3,
+    "costPrice": 3.18,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1601",
+    "barcode": "4690302185978",
+    "name": "faberlic duş geli 8410",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1600",
+    "barcode": "4690302006501",
+    "name": "faberlic duş geli 8120",
+    "category": "Faberlic",
+    "price": 3.8,
+    "costPrice": 2.81,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1599",
+    "barcode": "4690302757366",
+    "name": "faberlic  sac balzami 2958",
+    "category": "Faberlic",
+    "price": 4.2,
+    "costPrice": 2.81,
+    "stock": 5,
+    "available": true
+  },
+  {
+    "sku": "1598",
+    "barcode": "4650474026080",
+    "name": "Faberlic i love vvinter şampun 10351",
+    "category": "Faberlic",
+    "price": 4.7,
+    "costPrice": 3.47,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1597",
+    "barcode": "4650474037727",
+    "name": "Faberlic i love vvinter duş geli 8226",
+    "category": "Faberlic",
+    "price": 4.7,
+    "costPrice": 3.47,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1596",
+    "barcode": "4650474037697",
+    "name": "Faberlic i love vvinter duş geli 8225",
+    "category": "Faberlic",
+    "price": 4.7,
+    "costPrice": 3.47,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1595",
+    "barcode": "4650474026073",
+    "name": "Faberlic i love üinter şampun 2in1 10350",
+    "category": "Faberlic",
+    "price": 4.7,
+    "costPrice": 3.47,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1594",
+    "barcode": "4650474038120",
+    "name": "Faberlic beauty cafe duş geli 3653",
+    "category": "Faberlic",
+    "price": 7.2,
+    "costPrice": 5.33,
+    "stock": 0,
+    "available": false
+  },
+  {
+    "sku": "1593",
+    "barcode": "4650474038113",
+    "name": "Faberlic beauty cafe duş geli 3651",
+    "category": "Faberlic",
+    "price": 7.2,
+    "costPrice": 5.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1592",
+    "barcode": "4650474038106",
+    "name": "Faberlic beauty cafe duş geli 3650",
+    "category": "Faberlic",
+    "price": 7.2,
+    "costPrice": 5.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1591",
+    "barcode": "8699954305419",
+    "name": "DR Sona şampun gicitkan",
+    "category": "Viplife",
+    "price": 10.0,
+    "costPrice": 6.6,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1590",
+    "barcode": "8699954305402",
+    "name": "DR Sona bibər şampun",
+    "category": "Viplife",
+    "price": 10.0,
+    "costPrice": 6.6,
+    "stock": 4,
+    "available": true
+  },
+  {
+    "sku": "1589",
+    "barcode": "8697431010344",
+    "name": "uşaqlar üçün şampun",
+    "category": "Clavdio",
+    "price": 3.0,
+    "costPrice": 1.0,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1588",
+    "barcode": "4690302768690",
+    "name": "faberlic umoo uşaqlar üçün intim gel  3266",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1587",
+    "barcode": "4690302726102",
+    "name": "faberlic umoo uşaqlar üçün 2792",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 3.18,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1586",
+    "barcode": "4690302744052",
+    "name": "faberlic umoo uşaqlar üçün rahat darama sprey 2810",
+    "category": "Faberlic",
+    "price": 6.0,
+    "costPrice": 3.33,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1585",
+    "barcode": "4690302787257",
+    "name": "faberlic umoo uşaqlar üçün əl kremi 12028",
+    "category": "Faberlic",
+    "price": 3.0,
+    "costPrice": 1.92,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1584",
+    "barcode": "4650474038151",
+    "name": "faberlic umoo uşaqlar üçün əl kremi 12181",
+    "category": "Faberlic",
+    "price": 3.0,
+    "costPrice": 2.14,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1583",
+    "barcode": "4690302790103",
+    "name": "faberlic umoo uşaqlar üçün diş məcunu 2026",
+    "category": "Faberlic",
+    "price": 2.5,
+    "costPrice": 1.55,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1582",
+    "barcode": "4650474038342",
+    "name": "faberlic umoo uşaqlar üçün 10384",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1581",
+    "barcode": "4650474037703",
+    "name": "faberlic umoo uşaqlar üçün 8051",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1580",
+    "barcode": "4650474037710",
+    "name": "faberlic umoo uşaqlar üçün 8052",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1579",
+    "barcode": "4650474038359",
+    "name": "faberlic umoo uşaqlar üçün 10385",
+    "category": "Faberlic",
+    "price": 4.8,
+    "costPrice": 3.55,
+    "stock": 1,
+    "available": true
+  },
+  {
+    "sku": "1578",
+    "barcode": "4690302786410 4650474022112",
+    "name": "faberlic glam kitty 3364.13346",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.66,
+    "stock": 3,
+    "available": true
+  },
+  {
+    "sku": "1577",
+    "barcode": "4690302787240",
+    "name": "faberlic umoo uşaqlar üçün 10097",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.44,
+    "stock": 2,
+    "available": true
+  },
+  {
+    "sku": "1576",
+    "barcode": "4690302795597",
+    "name": "faberlic umoo uşaqlar üçün 10096",
+    "category": "Faberlic",
+    "price": 4.5,
+    "costPrice": 2.44,
+    "stock": 1,
+    "available": true
+  }
+]
