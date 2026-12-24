@@ -392,6 +392,63 @@ async function editProductDetails(p) {
   }
 }
 
+async function promptCreateProductFromScan(rawCode) {
+  if (!isAuthorized(currentUser) || activeProfile === "cashier") return;
+  const wantsAdd = window.confirm(
+    `"${rawCode}" barkodu tapılmadı. Yeni məhsul kimi əlavə edilsin? (mikoshop.org-da gizli qalacaq)`
+  );
+  if (!wantsAdd) return;
+
+  const name = (window.prompt("Məhsulun adı:") || "").trim();
+  if (!name) return;
+
+  const priceStr = window.prompt("Satış qiyməti (₼):", "0");
+  if (priceStr == null) return;
+  const price = Math.max(0, Number(priceStr.replace(",", ".")) || 0);
+
+  let costPrice = 0;
+  if (activeProfile === "admin") {
+    const costStr = window.prompt("Alış qiyməti (₼):", "0");
+    if (costStr == null) return;
+    costPrice = Math.max(0, Number(costStr.replace(",", ".")) || 0);
+  }
+
+  const stockStr = window.prompt("Anbarda sayı:", "1");
+  if (stockStr == null) return;
+  const stock = Math.max(0, Math.floor(Number(stockStr) || 0));
+
+  const category = (window.prompt("Kateqoriya (istəyə bağlı):", "POS") || "POS").trim();
+  const safeDocId = `pos_${rawCode.replace(/[^a-zA-Z0-9_-]/g, "_")}_${Date.now()}`;
+
+  const payload = {
+    id: safeDocId,
+    name,
+    barcode: rawCode,
+    sku: rawCode,
+    category,
+    price,
+    costPrice,
+    stock,
+    available: stock > 0,
+    showOnStorefront: false,
+    source: "pos_scan",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  try {
+    await setDoc(doc(db, "products", safeDocId), payload);
+    const created = { docId: safeDocId, ...payload };
+    products.push(created);
+    renderProducts();
+    if (stock > 0) addToCart(created);
+    el.scanInput.value = "";
+    setStatus(el.status, `Yeni POS məhsulu əlavə edildi: ${name} (vitrin: gizli)`, "ok");
+  } catch (err) {
+    setStatus(el.status, err.message, "err");
+  }
+}
+
 function renderProducts() {
   const q = el.scanInput.value.trim().toLowerCase();
   const isAdmin = activeProfile === "admin";
@@ -762,7 +819,7 @@ async function loadProducts() {
   renderProducts();
 }
 
-function handleScannedCode(rawCode) {
+async function handleScannedCode(rawCode) {
   const raw = String(rawCode || "").trim();
   if (!raw) return;
   const now = Date.now();
@@ -774,10 +831,15 @@ function handleScannedCode(rawCode) {
   if (hit) {
     addToCart(hit);
     setStatus(el.status, `Əlavə edildi: ${hit.name}`, "ok");
-  } else {
-    el.scanInput.value = raw;
-    renderProducts();
-    setStatus(el.status, `Barkod tapılmadı (${raw}).`, "err");
+    return;
+  }
+
+  el.scanInput.value = raw;
+  renderProducts();
+  setStatus(el.status, `Barkod tapılmadı (${raw}).`, "err");
+
+  if (activeProfile === "admin" || activeProfile === "mikoshop") {
+    await promptCreateProductFromScan(raw);
   }
 }
 
@@ -827,7 +889,7 @@ el.photoScanInput.addEventListener("change", async (e) => {
   const temp = new window.Html5Qrcode("cam-reader");
   try {
     const decoded = await temp.scanFile(file, true);
-    handleScannedCode(decoded);
+    await handleScannedCode(decoded);
   } catch (err) {
     setStatus(el.status, `Şəkildən barkod oxunmadı: ${err.message || err}`, "err");
   } finally {
@@ -839,20 +901,16 @@ el.photoScanInput.addEventListener("change", async (e) => {
 
 // USB/Bluetooth HID scanner support (input Enter + global burst)
 el.scanInput.addEventListener("input", renderProducts);
-el.scanInput.addEventListener("keydown", (e) => {
+el.scanInput.addEventListener("keydown", async (e) => {
   if (e.key !== "Enter") return;
   const code = el.scanInput.value.trim();
-  const exact = products.find((p) => matchesCode(p, code));
-  if (exact) {
-    addToCart(exact);
-    el.scanInput.value = "";
-    renderProducts();
-  }
+  if (!code) return;
+  await handleScannedCode(code);
 });
 
 let hidBuf = "";
 let hidLast = 0;
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", async (e) => {
   if (!activeProfile || !isAuthorized(currentUser)) return;
   const tag = document.activeElement?.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -860,7 +918,7 @@ document.addEventListener("keydown", (e) => {
   if (now - hidLast > 80) hidBuf = "";
   hidLast = now;
   if (e.key === "Enter") {
-    if (hidBuf.length >= 4) handleScannedCode(hidBuf);
+    if (hidBuf.length >= 4) await handleScannedCode(hidBuf);
     hidBuf = "";
   } else if (e.key.length === 1) {
     hidBuf += e.key;
@@ -911,7 +969,12 @@ window.mikoSyncCatalog = async function mikoSyncCatalog(rows, { dryRun = true } 
     };
 
     if (match) updates.push({ docId: match.docId, payload });
-    else creates.push({ docId: payload.sku || undefined, payload });
+    else {
+      creates.push({
+        docId: payload.sku || undefined,
+        payload: { ...payload, showOnStorefront: false, source: "pos_sync" },
+      });
+    }
   }
 
   if (dryRun) {
