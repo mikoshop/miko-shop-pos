@@ -43,6 +43,10 @@
         background: #e2e8f0; color: #0f172a; font-size: 0.78rem; font-weight: 700;
         padding: 3px 9px; border-radius: 999px;
       }
+      .sync-badge {
+        background: #f0fdfa; color: var(--accent-2); border: 1px solid #99f6e4;
+        font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      }
       .tabs, .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
       button, input, select {
         font: inherit;
@@ -58,7 +62,7 @@
       .btn-warn { background: #fef3c7; color: var(--warn); border-color: #f59e0b; }
       .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fca5a5; }
       .btn-sm { padding: 5px 9px; font-size: 0.84rem; }
-      .wrap { max-width: 1280px; margin: 16px auto; padding: 0 14px 48px; display: grid; gap: 14px; }
+      .wrap { max-width: 1400px; margin: 16px auto; padding: 0 14px 48px; display: grid; gap: 14px; }
       .grid-pos { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
       @media (max-width: 920px) { .grid-pos { grid-template-columns: 1fr; } }
       .card {
@@ -71,26 +75,28 @@
       .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; }
       .kpi small { color: var(--muted); display: block; }
       .kpi strong { font-size: 1.15rem; }
-      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-      th, td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
-      .muted { color: var(--muted); font-size: 0.84rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; white-space: nowrap; }
+      td.wrap-cell, th.wrap-cell { white-space: normal; min-width: 180px; }
+      .muted { color: var(--muted); font-size: 0.82rem; }
       .hidden { display: none !important; }
       .lot-pill {
         display: inline-block;
         background: #e2e8f0;
         border-radius: 6px;
         padding: 2px 6px;
-        font-size: 0.78rem;
-        margin: 1px 2px 0 0;
+        font-size: 0.77rem;
+        margin: 1px 3px 1px 0;
       }
       .modal-bg {
         position: fixed; inset: 0; background: rgba(15,23,42,.55);
         display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
       }
       .modal {
-        background: #fff; border-radius: 14px; padding: 18px; width: min(520px, 100%);
+        background: #fff; border-radius: 14px; padding: 18px; width: min(560px, 100%);
         max-height: 90vh; overflow-y: auto; display: grid; gap: 10px;
       }
+      .modal label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
       .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .receipt-box {
         white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace;
@@ -103,7 +109,6 @@
         background: #0f172a;
         object-fit: cover;
       }
-      /* Auth & Profile picker overlays */
       .gate-screen {
         position: fixed; inset: 0; background: var(--bg); z-index: 100;
         display: flex; align-items: center; justify-content: center; padding: 18px;
@@ -114,9 +119,7 @@
         padding: 26px; width: min(560px, 100%); text-align: center; display: grid; gap: 16px;
         box-shadow: 0 12px 32px rgba(15,23,42,.08);
       }
-      .profile-grid {
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      }
+      .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
       @media (max-width: 560px) { .profile-grid { grid-template-columns: 1fr; } }
       .profile-card {
         border: 1px solid var(--border); border-radius: 14px; padding: 18px 12px;
@@ -183,6 +186,7 @@
       <div class="brand">
         Miko Shop POS
         <span id="active-role-badge" class="role-badge">—</span>
+        <span id="sync-status" class="sync-badge">Cloud: gözlənilir</span>
       </div>
       <div class="tabs">
         <button class="btn-primary tab-btn" data-tab="pos">Satış (Kassa)</button>
@@ -215,7 +219,14 @@
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>Məhsul</th><th>Partiyalar</th><th>Satış</th><th></th></tr>
+                <tr>
+                  <th>Barkod</th>
+                  <th>Bölmə</th>
+                  <th class="wrap-cell">Adı</th>
+                  <th>Partiyalar</th>
+                  <th>Satış</th>
+                  <th></th>
+                </tr>
               </thead>
               <tbody id="pos-catalog-body"></tbody>
             </table>
@@ -245,15 +256,27 @@
         </div>
       </section>
 
-      <!-- TAB 2: STOCK -->
+      <!-- TAB 2: STOCK (side-by-side CSV columns, omitting "Əlavə olunan tarix") -->
       <section id="tab-stock" class="card hidden">
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <input id="stock-search" type="search" placeholder="Anbarda axtar (ad, barkod)..." style="flex:1;" />
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <input id="stock-search" type="search" placeholder="Axtar: Barkod, Əlavə Barkod, Bölmə, Adı, Malın Kodu..." style="flex:1; min-width:240px;" />
+          <button id="open-add-product-btn" class="btn-primary" type="button">+ Məhsul Əlavə Et</button>
         </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>Barkod</th><th>Ad</th><th>Ümumi Say</th><th>Alış / Satış Partiyaları</th><th></th></tr>
+              <tr>
+                <th>Barkod</th>
+                <th>Əlavə Barkod</th>
+                <th>Bölmə</th>
+                <th>Malın Kodu</th>
+                <th class="wrap-cell">Adı</th>
+                <th class="wrap-cell">İzahat</th>
+                <th>Qalanı</th>
+                <th>Alış / Partiyalar</th>
+                <th>Pərakəndə</th>
+                <th>Əməliyyat</th>
+              </tr>
             </thead>
             <tbody id="stock-body"></tbody>
           </table>
@@ -278,11 +301,15 @@
       <!-- TAB 4: BACKUP / IMPORT & PASSWORDS -->
       <section id="tab-backup" class="card hidden" style="display:grid; gap:16px;">
         <div>
-          <h3 style="margin-top:0;">Non-265 CSV / JSON Yedək &amp; İdxal</h3>
-          <p class="muted">Excel/CSV faylını seçin (sütunlar: <code>name</code>/<code>ad</code>, <code>barcode</code>/<code>barkod</code>, <code>buyPrice</code>/<code>alış</code>, <code>sellPrice</code>/<code>satış</code>, <code>qty</code>/<code>say</code>).</p>
+          <h3 style="margin-top:0;">CSV / JSON Yedək &amp; İdxal</h3>
+          <p class="muted">
+            Sütunlar: <code>Barkod</code>, <code>Bölmə</code>, <code>Adı</code>, <code>Pərakəndə qiyməti</code>, <code>İzahat</code>, <code>Malın Kodu</code>, <code>Qalanı</code>, <code>Əlavə Barkod</code>, <code>Alış Qiyməti</code>.
+            (<code>Əlavə olunan tarix</code> avtomatik ignor edilir.)
+          </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input id="csv-file" type="file" accept=".csv,text/csv" />
             <button id="export-json-btn" type="button">JSON Yüklə</button>
+            <button id="sync-now-btn" class="btn-primary" type="button">İndi Cloud-a Yaz</button>
           </div>
         </div>
         <hr style="border:none; border-top:1px solid var(--border);" />
@@ -333,9 +360,9 @@
         <div id="rec-current-info" class="muted"></div>
         <div class="row-2">
           <label>Əlavə olunacaq say <input id="rec-add-qty" type="number" min="1" value="10" /></label>
-          <label>Yeni alış qiyməti (₼) <input id="rec-buy-price" type="number" step="0.01" min="0" /></label>
+          <label>Alış Qiyməti (₼) <input id="rec-buy-price" type="number" step="0.01" min="0" /></label>
         </div>
-        <label>Yeni satış qiyməti (₼) <input id="rec-sell-price" type="number" step="0.01" min="0" /></label>
+        <label>Pərakəndə qiyməti (₼) <input id="rec-sell-price" type="number" step="0.01" min="0" /></label>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="close-modal-btn" type="button">Ləğv et</button>
           <button id="save-rec-catalog-btn" class="btn-primary" type="button">Qəbul et</button>
@@ -343,20 +370,56 @@
       </div>
     </div>
 
-    <!-- RECEIVE NEW PRODUCT MODAL -->
+    <!-- RECEIVE / ADD NEW PRODUCT MODAL -->
     <div id="receive-new-modal" class="modal-bg hidden">
       <div class="modal">
-        <h3 style="margin:0;">Yeni Məhsul Qəbulu</h3>
-        <input id="new-name" type="text" placeholder="Məhsulun adı" required />
-        <input id="new-barcode" type="text" placeholder="Barkodu" />
+        <h3 style="margin:0;">Yeni Məhsul</h3>
+        <label>Adı <input id="new-name" type="text" placeholder="Məhsulun adı" required /></label>
         <div class="row-2">
-          <input id="new-qty" type="number" min="1" placeholder="Sayı" required />
-          <input id="new-buy" type="number" step="0.01" min="0" placeholder="Alış qiyməti (₼)" required />
+          <label>Barkod <input id="new-barcode" type="text" placeholder="Barkodu" /></label>
+          <label>Əlavə Barkod <input id="new-alt-barcode" type="text" placeholder="Opsional" /></label>
         </div>
-        <input id="new-sell" type="number" step="0.01" min="0" placeholder="Satış qiyməti (₼)" required />
+        <div class="row-2">
+          <label>Bölmə <input id="new-category" type="text" placeholder="məs: Faberlic" /></label>
+          <label>Malın Kodu <input id="new-sku" type="text" placeholder="məs: 1994" /></label>
+        </div>
+        <div class="row-2">
+          <label>Qalanı (Say) <input id="new-qty" type="number" min="0" value="1" required /></label>
+          <label>Alış Qiyməti (₼) <input id="new-buy" type="number" step="0.01" min="0" value="0" required /></label>
+        </div>
+        <div class="row-2">
+          <label>Pərakəndə qiyməti (₼) <input id="new-sell" type="number" step="0.01" min="0" value="0" required /></label>
+          <label>İzahat <input id="new-note" type="text" placeholder="Opsional" /></label>
+        </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="close-modal-btn" type="button">Ləğv et</button>
           <button id="save-rec-new-btn" class="btn-primary" type="button">Yadda saxla</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT PRODUCT MODAL -->
+    <div id="edit-product-modal" class="modal-bg hidden">
+      <div class="modal">
+        <h3 style="margin:0;">Məhsulu Redaktə Et</h3>
+        <input id="edit-prod-id" type="hidden" />
+        <label>Adı <input id="edit-name" type="text" /></label>
+        <div class="row-2">
+          <label>Barkod <input id="edit-barcode" type="text" /></label>
+          <label>Əlavə Barkod <input id="edit-alt-barcode" type="text" /></label>
+        </div>
+        <div class="row-2">
+          <label>Bölmə <input id="edit-category" type="text" /></label>
+          <label>Malın Kodu <input id="edit-sku" type="text" /></label>
+        </div>
+        <div class="row-2">
+          <label>Alış Qiyməti (₼) <input id="edit-buy" type="number" step="0.01" min="0" /></label>
+          <label>Pərakəndə qiyməti (₼) <input id="edit-sell" type="number" step="0.01" min="0" /></label>
+        </div>
+        <label>İzahat <input id="edit-note" type="text" /></label>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="close-modal-btn" type="button">Ləğv et</button>
+          <button id="save-edit-prod-btn" class="btn-primary" type="button">Yadda saxla</button>
         </div>
       </div>
     </div>
@@ -393,10 +456,16 @@
         signOut,
         onAuthStateChanged,
       } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
       const ALLOWED_EMAIL = "mikoshopofficial@gmail.com";
 
-     const firebaseConfig = {
+      const firebaseConfig = {
         apiKey: "AIzaSyCqBQbm2BOUtq7B4leP7t_chX36xI8yIKU",
         authDomain: "miko-shop-c7be8.firebaseapp.com",
         projectId: "miko-shop-c7be8",
@@ -405,6 +474,8 @@
 
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
+      const db = getFirestore(app);
+      const POS_DOC = doc(db, "pos_data", "main");
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
 
@@ -412,48 +483,7 @@
       const profileScreen = document.getElementById("profile-screen");
       const authStatus = document.getElementById("auth-status");
       const authError = document.getElementById("auth-error");
-
-      document.getElementById("google-signin-btn").onclick = async () => {
-        authError.textContent = "";
-        try {
-          await signInWithPopup(auth, provider);
-        } catch (err) {
-          authError.textContent = err?.message || "Giriş alınmadı.";
-        }
-      };
-
-      async function doSignOut() {
-        stopCamera();
-        currentRole = null;
-        pendingRole = null;
-        profileScreen.classList.add("hidden");
-        await signOut(auth);
-      }
-
-      document.getElementById("google-signout-btn").onclick = doSignOut;
-      document.getElementById("auth-signout-profile-btn").onclick = doSignOut;
-
-      onAuthStateChanged(auth, async (user) => {
-        if (!user) {
-          authStatus.textContent = "Davam etmək üçün Google hesabı ilə daxil olun.";
-          authScreen.classList.remove("hidden");
-          profileScreen.classList.add("hidden");
-          return;
-        }
-        const email = (user.email || "").toLowerCase();
-        if (email !== ALLOWED_EMAIL) {
-          authError.textContent = `Bu hesab (${user.email}) icazəli deyil. Yalnız ${ALLOWED_EMAIL} daxil ola bilər.`;
-          authStatus.textContent = "Giriş rədd edildi.";
-          await signOut(auth);
-          return;
-        }
-        authError.textContent = "";
-        authStatus.textContent = `Təsdiqləndi: ${user.email}`;
-        authScreen.classList.add("hidden");
-        if (!currentRole) {
-          profileScreen.classList.remove("hidden");
-        }
-      });
+      const syncStatus = document.getElementById("sync-status");
 
       const KEY = "miko_pos_v1";
       const PW_KEY = "miko_pos_pws_v1";
@@ -480,10 +510,106 @@
       let currentRole = null;
       let pendingRole = null;
       let cart = [];
+      let cloudReady = false;
+
+      function setSyncBadge(text) {
+        if (syncStatus) syncStatus.textContent = text;
+      }
+
+      async function loadFromCloud() {
+        setSyncBadge("Cloud: yüklənir...");
+        try {
+          const snap = await getDoc(POS_DOC);
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            if (data.state && Array.isArray(data.state.products)) {
+              state = data.state;
+              localStorage.setItem(KEY, JSON.stringify(state));
+            }
+            if (data.passwords) {
+              passwords = data.passwords;
+              localStorage.setItem(PW_KEY, JSON.stringify(passwords));
+            }
+            renderAll();
+            setSyncBadge("Cloud: sinxron");
+          } else {
+            if (state.products.length || state.receipts.length) {
+              await setDoc(POS_DOC, { state, passwords, updatedAt: new Date().toISOString() }, { merge: true });
+            }
+            setSyncBadge("Cloud: hazır");
+          }
+          cloudReady = true;
+        } catch (err) {
+          console.error("Firestore load error:", err);
+          setSyncBadge("Cloud: xəta");
+        }
+      }
+
+      async function syncToCloud(force = false) {
+        if (!auth.currentUser) return;
+        if (!cloudReady && !force) return;
+        setSyncBadge("Cloud: yazılır...");
+        try {
+          await setDoc(POS_DOC, { state, passwords, updatedAt: new Date().toISOString() }, { merge: true });
+          cloudReady = true;
+          setSyncBadge("Cloud: sinxron");
+        } catch (err) {
+          console.error("Firestore save error:", err);
+          setSyncBadge("Cloud: xəta");
+        }
+      }
+
+      document.getElementById("sync-now-btn").onclick = () => syncToCloud(true);
+
+      document.getElementById("google-signin-btn").onclick = async () => {
+        authError.textContent = "";
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          authError.textContent = err?.message || "Giriş alınmadı.";
+        }
+      };
+
+      async function doSignOut() {
+        stopCamera();
+        currentRole = null;
+        pendingRole = null;
+        cloudReady = false;
+        profileScreen.classList.add("hidden");
+        await signOut(auth);
+      }
+
+      document.getElementById("google-signout-btn").onclick = doSignOut;
+      document.getElementById("auth-signout-profile-btn").onclick = doSignOut;
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          authStatus.textContent = "Davam etmək üçün Google hesabı ilə daxil olun.";
+          authScreen.classList.remove("hidden");
+          profileScreen.classList.add("hidden");
+          setSyncBadge("Cloud: çıxış");
+          return;
+        }
+        const email = (user.email || "").toLowerCase();
+        if (email !== ALLOWED_EMAIL) {
+          authError.textContent = `Bu hesab (${user.email}) icazəli deyil. Yalnız ${ALLOWED_EMAIL} daxil ola bilər.`;
+          authStatus.textContent = "Giriş rədd edildi.";
+          await signOut(auth);
+          return;
+        }
+        authError.textContent = "";
+        authStatus.textContent = `Təsdiqləndi: ${user.email}`;
+        authScreen.classList.add("hidden");
+        if (!currentRole) {
+          profileScreen.classList.remove("hidden");
+        }
+        await loadFromCloud();
+      });
 
       function save() {
         localStorage.setItem(KEY, JSON.stringify(state));
         renderAll();
+        syncToCloud();
       }
 
       function applyRoleUI(role) {
@@ -543,6 +669,7 @@
         localStorage.setItem(PW_KEY, JSON.stringify(passwords));
         document.getElementById("set-pw-admin").value = "";
         document.getElementById("set-pw-miko").value = "";
+        syncToCloud();
         alert("Şifrələr yeniləndi.");
       };
 
@@ -568,6 +695,7 @@
       });
 
       document.getElementById("open-receive-btn").onclick = () => openModal("receive-choice-modal");
+      document.getElementById("open-add-product-btn").onclick = () => openNewProductModal();
 
       document.getElementById("choose-catalog-btn").onclick = () => {
         closeModals();
@@ -602,34 +730,98 @@
         closeModals();
       };
 
-      document.getElementById("choose-new-btn").onclick = () => {
+      function openNewProductModal() {
         closeModals();
-        ["new-name", "new-barcode", "new-qty", "new-buy", "new-sell"].forEach((i) => (document.getElementById(i).value = ""));
+        ["new-name", "new-barcode", "new-alt-barcode", "new-category", "new-sku", "new-note"].forEach((i) => {
+          document.getElementById(i).value = "";
+        });
+        document.getElementById("new-qty").value = "1";
+        document.getElementById("new-buy").value = "0";
+        document.getElementById("new-sell").value = "0";
         openModal("receive-new-modal");
-      };
+      }
+
+      document.getElementById("choose-new-btn").onclick = openNewProductModal;
 
       document.getElementById("save-rec-new-btn").onclick = () => {
         const name = document.getElementById("new-name").value.trim();
+        if (!name) return;
         const barcode = document.getElementById("new-barcode").value.trim();
-        const qty = Math.max(1, Math.floor(num(document.getElementById("new-qty").value)));
+        const altBarcode = document.getElementById("new-alt-barcode").value.trim();
+        const category = document.getElementById("new-category").value.trim();
+        const sku = document.getElementById("new-sku").value.trim();
+        const note = document.getElementById("new-note").value.trim();
+        const qty = Math.max(0, Math.floor(num(document.getElementById("new-qty").value)));
         const buyPrice = num(document.getElementById("new-buy").value);
         const sellPrice = num(document.getElementById("new-sell").value);
-        if (!name) return;
         state.products.push({
           id: "P" + Date.now() + Math.random().toString(36).slice(2, 5),
           name,
           barcode,
+          altBarcode,
+          category,
+          sku,
+          note,
           sellPrice,
-          lots: [{ lotId: "L1", qty, buyPrice, date: todayKey() }],
+          lots: qty > 0 ? [{ lotId: "L1", qty, buyPrice, date: todayKey() }] : [],
         });
         save();
         closeModals();
       };
 
+      window.openEditProduct = (id) => {
+        const p = state.products.find((x) => x.id === id);
+        if (!p) return;
+        document.getElementById("edit-prod-id").value = p.id;
+        document.getElementById("edit-name").value = p.name || "";
+        document.getElementById("edit-barcode").value = p.barcode || "";
+        document.getElementById("edit-alt-barcode").value = p.altBarcode || "";
+        document.getElementById("edit-category").value = p.category || "";
+        document.getElementById("edit-sku").value = p.sku || "";
+        document.getElementById("edit-note").value = p.note || "";
+        const latestBuy = p.lots?.length ? p.lots[p.lots.length - 1].buyPrice : 0;
+        document.getElementById("edit-buy").value = latestBuy ?? 0;
+        document.getElementById("edit-sell").value = p.sellPrice ?? 0;
+        openModal("edit-product-modal");
+      };
+
+      document.getElementById("save-edit-prod-btn").onclick = () => {
+        const id = document.getElementById("edit-prod-id").value;
+        const p = state.products.find((x) => x.id === id);
+        if (!p) return;
+        p.name = document.getElementById("edit-name").value.trim() || p.name;
+        p.barcode = document.getElementById("edit-barcode").value.trim();
+        p.altBarcode = document.getElementById("edit-alt-barcode").value.trim();
+        p.category = document.getElementById("edit-category").value.trim();
+        p.sku = document.getElementById("edit-sku").value.trim();
+        p.note = document.getElementById("edit-note").value.trim();
+        p.sellPrice = num(document.getElementById("edit-sell").value);
+        const buyVal = num(document.getElementById("edit-buy").value);
+        if (p.lots?.length) {
+          p.lots[p.lots.length - 1].buyPrice = buyVal;
+        } else if (buyVal > 0) {
+          p.lots = [{ lotId: "L1", qty: 0, buyPrice: buyVal, date: todayKey() }];
+        }
+        save();
+        closeModals();
+      };
+
+      window.deleteProduct = (id) => {
+        const p = state.products.find((x) => x.id === id);
+        if (!p) return;
+        if (!confirm(`"${p.name}" məhsulunu silmək istəyirsiniz?`)) return;
+        state.products = state.products.filter((x) => x.id !== id);
+        save();
+      };
+
       function handleBarcodeScan(code) {
         const clean = String(code || "").trim().toLowerCase();
         if (!clean) return;
-        const match = state.products.find((p) => (p.barcode || "").trim().toLowerCase() === clean);
+        const match = state.products.find((p) => {
+          const b1 = (p.barcode || "").trim().toLowerCase();
+          const b2 = (p.altBarcode || "").trim().toLowerCase();
+          return b1 === clean || (b2 && b2 === clean);
+        });
         if (match) {
           addProductToCart(match);
           document.getElementById("pos-search").value = "";
@@ -640,7 +832,7 @@
         }
       }
 
-      // Camera barcode scanner (Android Chrome BarcodeDetector + iPhone 16 Safari / ZXing fallback)
+      // Camera barcode scanner
       let camStream = null;
       let camRaf = null;
       let zxingReader = null;
@@ -666,8 +858,7 @@
         const cams = devices.filter((d) => d.kind === "videoinput");
         sel.innerHTML = "";
         cams.forEach((c, i) => {
-          const label = c.label || `Kamera ${i + 1}`;
-          sel.add(new Option(label, c.deviceId));
+          sel.add(new Option(c.label || `Kamera ${i + 1}`, c.deviceId));
         });
       }
 
@@ -920,31 +1111,67 @@
         save();
       };
 
+      function splitCsvLine(line, delim) {
+        const out = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
+          } else if (ch === delim && !inQuotes) {
+            out.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
       document.getElementById("csv-file").onchange = async (e) => {
         const f = e.target.files?.[0];
         if (!f) return;
-        const rows = (await f.text()).split(/\r?\n/).filter(Boolean).map((l) => l.split(",").map((x) => x.replace(/^"|"$/g, "").trim()));
-        const hdr = rows[0].map((h) => h.toLowerCase());
+        const raw = (await f.text()).replace(/^\uFEFF/, "");
+        const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        if (!lines.length) return;
+        const delim = lines[0].includes(";") ? ";" : ",";
+        const hdr = splitCsvLine(lines[0], delim).map((h) => h.toLowerCase().replace(/\s+/g, " "));
         const idx = (names) => hdr.findIndex((h) => names.includes(h));
-        const iName = Math.max(0, idx(["name", "ad", "product name", "məhsul", "adı"]));
-        const iBar = idx(["barcode", "barkod"]);
-        const iBuy = idx(["buyprice", "alış", "buy", "alış qiyməti"]);
-        const iSell = idx(["sellprice", "satış", "sell", "price", "pərakəndə qiyməti"]);
-        const iQty = idx(["qty", "say", "stock", "qalıq", "qalanı"]);
-        rows.slice(1).forEach((r) => {
-          const name = r[iName];
+
+        // Intentionally ignores "əlavə olunan tarix"
+        const iBarcode = idx(["barkod", "barcode"]);
+        const iCategory = idx(["bölmə", "bolme", "category"]);
+        const iName = idx(["adı", "ad", "name", "məhsul"]);
+        const iSell = idx(["pərakəndə qiyməti", "perakende qiymeti", "sellprice", "satış", "price"]);
+        const iNote = idx(["izahat", "note", "description"]);
+        const iCode = idx(["malın kodu", "malin kodu", "sku", "code"]);
+        const iQty = idx(["qalanı", "qalani", "qalıq", "qty", "say"]);
+        const iAltBarcode = idx(["əlavə barkod", "elave barkod", "altbarcode"]);
+        const iBuy = idx(["alış qiyməti", "alis qiymeti", "buyprice", "alış"]);
+
+        lines.slice(1).forEach((line) => {
+          const r = splitCsvLine(line, delim);
+          const name = iName >= 0 ? r[iName] || "" : "";
           if (!name) return;
           const qty = Math.max(0, Math.floor(num(iQty >= 0 ? r[iQty] : 0)));
+          const buyPrice = iBuy >= 0 ? num(r[iBuy]) : 0;
           state.products.push({
             id: "P" + Date.now() + Math.random().toString(36).slice(2, 6),
+            barcode: iBarcode >= 0 ? r[iBarcode] || "" : "",
+            altBarcode: iAltBarcode >= 0 ? r[iAltBarcode] || "" : "",
+            category: iCategory >= 0 ? r[iCategory] || "" : "",
+            sku: iCode >= 0 ? r[iCode] || "" : "",
             name,
-            barcode: iBar >= 0 ? r[iBar] || "" : "",
+            note: iNote >= 0 ? r[iNote] || "" : "",
             sellPrice: iSell >= 0 ? num(r[iSell]) : 0,
-            lots: qty ? [{ lotId: "IMP", qty, buyPrice: iBuy >= 0 ? num(r[iBuy]) : 0, date: todayKey() }] : [],
+            lots: qty > 0 ? [{ lotId: "IMP", qty, buyPrice, date: todayKey() }] : [],
           });
         });
         save();
-        alert("CSV idxal olundu.");
+        alert("CSV idxal olundu və Cloud-a göndərildi.");
       };
 
       document.getElementById("export-json-btn").onclick = () => {
@@ -968,13 +1195,19 @@
         const ptb = document.getElementById("pos-catalog-body");
         ptb.innerHTML = "";
         state.products
-          .filter((p) => !pq || `${p.name} ${p.barcode || ""}`.toLowerCase().includes(pq))
+          .filter((p) => !pq || `${p.barcode || ""} ${p.altBarcode || ""} ${p.category || ""} ${p.name} ${p.sku || ""}`.toLowerCase().includes(pq))
           .forEach((p) => {
             const tr = document.createElement("tr");
             const lotsHtml = (p.lots || []).filter((l) => l.qty > 0).map((l) =>
               `<span class="lot-pill">${isKassir ? `${l.qty} əd` : `${l.qty} əd @ ${fmt(l.buyPrice)}`}</span>`
             ).join("");
-            tr.innerHTML = `<td><strong>${p.name}</strong><div class="muted">${p.barcode || ""}</div></td><td>${lotsHtml || "—"}</td><td>${fmt(p.sellPrice)}</td><td><button class="btn-primary btn-sm" type="button">+</button></td>`;
+            tr.innerHTML = `
+              <td>${p.barcode || "—"}</td>
+              <td>${p.category || "—"}</td>
+              <td class="wrap-cell"><strong>${p.name}</strong></td>
+              <td>${lotsHtml || "—"}</td>
+              <td>${fmt(p.sellPrice)}</td>
+              <td><button class="btn-primary btn-sm" type="button">+</button></td>`;
             tr.querySelector("button").onclick = () => addProductToCart(p);
             ptb.appendChild(tr);
           });
@@ -983,11 +1216,24 @@
         const stb = document.getElementById("stock-body");
         stb.innerHTML = "";
         state.products
-          .filter((p) => !sq || `${p.name} ${p.barcode || ""}`.toLowerCase().includes(sq))
+          .filter((p) => !sq || `${p.barcode || ""} ${p.altBarcode || ""} ${p.category || ""} ${p.sku || ""} ${p.name} ${p.note || ""}`.toLowerCase().includes(sq))
           .forEach((p) => {
-            const lotsHtml = (p.lots || []).map((l) => `<span class="lot-pill">${l.lotId}: ${l.qty} əd | Alış ${fmt(l.buyPrice)} | ${l.date}</span>`).join("");
+            const lotsHtml = (p.lots || []).map((l) => `<span class="lot-pill">${l.lotId}: ${l.qty} əd | Alış ${fmt(l.buyPrice)}</span>`).join("");
             const tr = document.createElement("tr");
-            tr.innerHTML = `<td>${p.barcode || "—"}</td><td><strong>${p.name}</strong></td><td>${totalQty(p)}</td><td>${lotsHtml || "—"}</td><td>Satış: ${fmt(p.sellPrice)}</td>`;
+            tr.innerHTML = `
+              <td>${p.barcode || "—"}</td>
+              <td>${p.altBarcode || "—"}</td>
+              <td>${p.category || "—"}</td>
+              <td>${p.sku || "—"}</td>
+              <td class="wrap-cell"><strong>${p.name}</strong></td>
+              <td class="wrap-cell">${p.note || "—"}</td>
+              <td>${totalQty(p)}</td>
+              <td>${lotsHtml || "—"}</td>
+              <td>${fmt(p.sellPrice)}</td>
+              <td style="display:flex; gap:6px;">
+                <button class="btn-sm" type="button" onclick="openEditProduct('${p.id}')">Düzəliş</button>
+                <button class="btn-danger btn-sm" type="button" onclick="deleteProduct('${p.id}')">Sil</button>
+              </td>`;
             stb.appendChild(tr);
           });
 
