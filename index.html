@@ -95,11 +95,12 @@
         white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace;
         background: #f8fafc; border: 1px dashed var(--border); padding: 12px; border-radius: 10px;
       }
-      /* Profile picker overlay */
-      #profile-screen {
+      /* Auth & Profile picker overlays */
+      .gate-screen {
         position: fixed; inset: 0; background: var(--bg); z-index: 100;
         display: flex; align-items: center; justify-content: center; padding: 18px;
       }
+      #profile-screen { z-index: 90; }
       .profile-box {
         background: #fff; border: 1px solid var(--border); border-radius: 18px;
         padding: 26px; width: min(560px, 100%); text-align: center; display: grid; gap: 16px;
@@ -120,8 +121,23 @@
     </style>
   </head>
   <body>
+    <!-- GOOGLE AUTH GATE -->
+    <div id="auth-screen" class="gate-screen">
+      <div class="profile-box" style="width: min(430px, 100%);">
+        <div>
+          <h2 style="margin:0; color:var(--accent);">Miko Shop POS</h2>
+          <p class="muted" style="margin:6px 0 0;">Yalnız <strong>mikoshopofficial@gmail.com</strong> hesabı ilə giriş mümkündür.</p>
+        </div>
+        <button id="google-signin-btn" type="button" class="btn-primary" style="padding:12px 16px;">
+          Google ilə daxil ol
+        </button>
+        <div id="auth-status" class="muted">Hesab yoxlanılır...</div>
+        <div id="auth-error" style="color:var(--danger); font-size:0.86rem;"></div>
+      </div>
+    </div>
+
     <!-- PROFILE SELECTION SCREEN -->
-    <div id="profile-screen">
+    <div id="profile-screen" class="gate-screen hidden">
       <div class="profile-box">
         <div>
           <h2 style="margin:0; color:var(--accent);">Miko Shop POS</h2>
@@ -150,6 +166,8 @@
           </div>
           <div id="pw-error" style="color:var(--danger); font-size:0.84rem;"></div>
         </div>
+
+        <button id="auth-signout-profile-btn" type="button" class="btn-danger">Google hesabından çıx</button>
       </div>
     </div>
 
@@ -167,6 +185,7 @@
       <div class="actions">
         <button id="open-receive-btn" class="btn-warn admin-only" type="button">+ Yeni Mal qəbulu</button>
         <button id="switch-profile-btn" type="button">Profili dəyiş</button>
+        <button id="google-signout-btn" class="btn-danger" type="button">Çıxış</button>
       </div>
     </header>
 
@@ -341,7 +360,75 @@
       </div>
     </div>
 
-    <script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+      const ALLOWED_EMAIL = "mikoshopofficial@gmail.com";
+
+      // Uses existing miko-shop-c7be8 Firebase project config; replace apiKey/appId if your repo uses separate values
+      const firebaseConfig = {
+        authDomain: "miko-shop-c7be8.firebaseapp.com",
+        projectId: "miko-shop-c7be8",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+
+      const authScreen = document.getElementById("auth-screen");
+      const profileScreen = document.getElementById("profile-screen");
+      const authStatus = document.getElementById("auth-status");
+      const authError = document.getElementById("auth-error");
+
+      document.getElementById("google-signin-btn").onclick = async () => {
+        authError.textContent = "";
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          authError.textContent = err?.message || "Giriş alınmadı.";
+        }
+      };
+
+      async function doSignOut() {
+        currentRole = null;
+        pendingRole = null;
+        profileScreen.classList.add("hidden");
+        await signOut(auth);
+      }
+
+      document.getElementById("google-signout-btn").onclick = doSignOut;
+      document.getElementById("auth-signout-profile-btn").onclick = doSignOut;
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          authStatus.textContent = "Davam etmək üçün Google hesabı ilə daxil olun.";
+          authScreen.classList.remove("hidden");
+          profileScreen.classList.add("hidden");
+          return;
+        }
+        const email = (user.email || "").toLowerCase();
+        if (email !== ALLOWED_EMAIL) {
+          authError.textContent = `Bu hesab (${user.email}) icazəli deyil. Yalnız ${ALLOWED_EMAIL} daxil ola bilər.`;
+          authStatus.textContent = "Giriş rədd edildi.";
+          await signOut(auth);
+          return;
+        }
+        authError.textContent = "";
+        authStatus.textContent = `Təsdiqləndi: ${user.email}`;
+        authScreen.classList.add("hidden");
+        if (!currentRole) {
+          profileScreen.classList.remove("hidden");
+        }
+      });
+
       const KEY = "miko_pos_v1";
       const PW_KEY = "miko_pos_pws_v1";
       const fmt = (n) => `₼${Number(n || 0).toFixed(2).replace(".", ",")}`;
@@ -378,8 +465,7 @@
         const isKassir = role === "Kassir";
         document.getElementById("active-role-badge").textContent = role;
         document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", isKassir));
-        document.getElementById("profile-screen").classList.add("hidden");
-        // Switch back to POS tab safely if Kassir
+        profileScreen.classList.add("hidden");
         if (isKassir) {
           document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("btn-primary", b.dataset.tab === "pos"));
           ["pos", "stock", "receipts", "backup"].forEach((t) => {
@@ -389,7 +475,6 @@
         renderAll();
       }
 
-      // Profile picker events
       document.querySelectorAll(".profile-card").forEach((card) => {
         card.onclick = () => {
           const role = card.dataset.role;
@@ -421,7 +506,7 @@
       document.getElementById("pw-input").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPw(); });
       document.getElementById("switch-profile-btn").onclick = () => {
         document.getElementById("pw-panel").classList.add("hidden");
-        document.getElementById("profile-screen").classList.remove("hidden");
+        profileScreen.classList.remove("hidden");
       };
 
       document.getElementById("save-pws-btn").onclick = () => {
@@ -443,7 +528,6 @@
       function closeModals() { document.querySelectorAll(".modal-bg").forEach((m) => m.classList.add("hidden")); }
       document.querySelectorAll(".close-modal-btn").forEach((b) => (b.onclick = closeModals));
 
-      // Tabs
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.onclick = () => {
           document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("btn-primary"));
@@ -454,7 +538,6 @@
         };
       });
 
-      // Receive flow
       document.getElementById("open-receive-btn").onclick = () => openModal("receive-choice-modal");
 
       document.getElementById("choose-catalog-btn").onclick = () => {
@@ -514,7 +597,6 @@
         closeModals();
       };
 
-      // Cart & Lot selection
       function addProductToCart(p) {
         const activeLots = (p.lots || []).filter((l) => l.qty > 0);
         if (!activeLots.length) return alert("Anbarda qalıq yoxdur.");
@@ -656,7 +738,6 @@
         openModal("receipt-modal");
       }
 
-      // Returns
       window.returnReceipt = (code) => {
         const r = state.receipts.find((x) => x.code === code);
         if (!r || r.status === "Qaytarılıb") return;
@@ -671,7 +752,6 @@
         save();
       };
 
-      // CSV import
       document.getElementById("csv-file").onchange = async (e) => {
         const f = e.target.files?.[0];
         if (!f) return;
@@ -716,7 +796,6 @@
         document.getElementById("kpi-count").textContent = String(todayReceipts.length);
         document.getElementById("kpi-items").textContent = String(state.products.reduce((s, p) => s + totalQty(p), 0));
 
-        // POS catalog
         const pq = document.getElementById("pos-search").value.trim().toLowerCase();
         const ptb = document.getElementById("pos-catalog-body");
         ptb.innerHTML = "";
@@ -732,7 +811,6 @@
             ptb.appendChild(tr);
           });
 
-        // Stock tab
         const sq = document.getElementById("stock-search").value.trim().toLowerCase();
         const stb = document.getElementById("stock-body");
         stb.innerHTML = "";
@@ -745,7 +823,6 @@
             stb.appendChild(tr);
           });
 
-        // Receipts tab
         const rq = document.getElementById("receipt-lookup").value.trim().toLowerCase();
         const rtb = document.getElementById("receipts-body");
         rtb.innerHTML = "";
