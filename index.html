@@ -37,7 +37,11 @@
         top: 0;
         z-index: 20;
       }
-      .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+      .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); display:flex; align-items:center; gap:8px; }
+      .role-badge {
+        background: #e2e8f0; color: #0f172a; font-size: 0.78rem; font-weight: 700;
+        padding: 3px 9px; border-radius: 999px;
+      }
       .tabs, .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
       button, input, select {
         font: inherit;
@@ -79,7 +83,7 @@
         margin: 1px 2px 0 0;
       }
       .modal-bg {
-        position: fixed; inset: 0; background: rgba(15,23,42,.5);
+        position: fixed; inset: 0; background: rgba(15,23,42,.55);
         display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
       }
       .modal {
@@ -91,28 +95,87 @@
         white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace;
         background: #f8fafc; border: 1px dashed var(--border); padding: 12px; border-radius: 10px;
       }
+      /* Profile picker overlay */
+      #profile-screen {
+        position: fixed; inset: 0; background: var(--bg); z-index: 100;
+        display: flex; align-items: center; justify-content: center; padding: 18px;
+      }
+      .profile-box {
+        background: #fff; border: 1px solid var(--border); border-radius: 18px;
+        padding: 26px; width: min(560px, 100%); text-align: center; display: grid; gap: 16px;
+        box-shadow: 0 12px 32px rgba(15,23,42,.08);
+      }
+      .profile-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      }
+      @media (max-width: 560px) { .profile-grid { grid-template-columns: 1fr; } }
+      .profile-card {
+        border: 1px solid var(--border); border-radius: 14px; padding: 18px 12px;
+        background: #f8fafc; cursor: pointer; display: grid; gap: 6px; transition: .15s;
+      }
+      .profile-card:hover { border-color: var(--accent); background: #f0fdfa; transform: translateY(-2px); }
+      .profile-card strong { font-size: 1.05rem; color: var(--text); }
+      .profile-card span { font-size: 0.8rem; color: var(--muted); }
+      .pw-row { display: grid; gap: 8px; text-align: left; }
     </style>
   </head>
   <body>
+    <!-- PROFILE SELECTION SCREEN -->
+    <div id="profile-screen">
+      <div class="profile-box">
+        <div>
+          <h2 style="margin:0; color:var(--accent);">Miko Shop POS</h2>
+          <p class="muted" style="margin:4px 0 0;">Hesab: <strong>mikoshopofficial@gmail.com</strong> — Profil seçin</p>
+        </div>
+        <div class="profile-grid">
+          <button type="button" class="profile-card" data-role="Admin">
+            <strong>Admin</strong>
+            <span>Şifrə tələb olunur</span>
+          </button>
+          <button type="button" class="profile-card" data-role="Miko Shop">
+            <strong>Miko Shop</strong>
+            <span>Şifrə tələb olunur</span>
+          </button>
+          <button type="button" class="profile-card" data-role="Kassir">
+            <strong>Kassir</strong>
+            <span>Şifrəsiz giriş</span>
+          </button>
+        </div>
+
+        <div id="pw-panel" class="pw-row hidden">
+          <label id="pw-label" style="font-weight:600;"></label>
+          <div style="display:flex; gap:8px;">
+            <input id="pw-input" type="password" placeholder="Şifrəni daxil edin..." style="flex:1;" />
+            <button id="pw-submit-btn" type="button" class="btn-primary">Daxil ol</button>
+          </div>
+          <div id="pw-error" style="color:var(--danger); font-size:0.84rem;"></div>
+        </div>
+      </div>
+    </div>
+
     <header>
-      <div class="brand">Miko Shop POS</div>
+      <div class="brand">
+        Miko Shop POS
+        <span id="active-role-badge" class="role-badge">—</span>
+      </div>
       <div class="tabs">
         <button class="btn-primary tab-btn" data-tab="pos">Satış (Kassa)</button>
-        <button class="tab-btn" data-tab="stock">Anbar / Qalıq</button>
+        <button class="tab-btn admin-only" data-tab="stock">Anbar / Qalıq</button>
         <button class="tab-btn" data-tab="receipts">Çeklər &amp; Qaytarma</button>
-        <button class="tab-btn" data-tab="backup">CSV / JSON</button>
+        <button class="tab-btn admin-only" data-tab="backup">CSV / JSON</button>
       </div>
       <div class="actions">
-        <button id="open-receive-btn" class="btn-warn" type="button">+ Yeni Mal qəbulu</button>
+        <button id="open-receive-btn" class="btn-warn admin-only" type="button">+ Yeni Mal qəbulu</button>
+        <button id="switch-profile-btn" type="button">Profili dəyiş</button>
       </div>
     </header>
 
     <main class="wrap">
       <section class="kpis">
         <div class="kpi"><small>Bugünkü Satış</small><strong id="kpi-sales">₼0,00</strong></div>
-        <div class="kpi"><small>Bugünkü Qazanc</small><strong id="kpi-profit">₼0,00</strong></div>
+        <div class="kpi admin-only"><small>Bugünkü Qazanc</small><strong id="kpi-profit">₼0,00</strong></div>
         <div class="kpi"><small>Çek sayı (bu gün)</small><strong id="kpi-count">0</strong></div>
-        <div class="kpi"><small>Anbarda məhsul</small><strong id="kpi-items">0</strong></div>
+        <div class="kpi admin-only"><small>Anbarda məhsul</small><strong id="kpi-items">0</strong></div>
       </section>
 
       <!-- TAB 1: POS -->
@@ -177,20 +240,31 @@
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>Çek №</th><th>Tarix</th><th>Müştəri</th><th>Məbləğ</th><th>Qazanc</th><th>Status</th><th></th></tr>
+              <tr><th>Çek №</th><th>Tarix</th><th>Müştəri</th><th>Məbləğ</th><th class="admin-only">Qazanc</th><th>Status</th><th></th></tr>
             </thead>
             <tbody id="receipts-body"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- TAB 4: BACKUP / IMPORT -->
-      <section id="tab-backup" class="card hidden">
-        <h3 style="margin-top:0;">Non-265 CSV / JSON Yedək &amp; İdxal</h3>
-        <p class="muted">Excel/CSV faylını seçin (sütunlar: <code>name</code>/<code>ad</code>, <code>barcode</code>/<code>barkod</code>, <code>buyPrice</code>/<code>alış</code>, <code>sellPrice</code>/<code>satış</code>, <code>qty</code>/<code>say</code>).</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input id="csv-file" type="file" accept=".csv,text/csv" />
-          <button id="export-json-btn" type="button">JSON Yüklə</button>
+      <!-- TAB 4: BACKUP / IMPORT & PASSWORDS -->
+      <section id="tab-backup" class="card hidden" style="display:grid; gap:16px;">
+        <div>
+          <h3 style="margin-top:0;">Non-265 CSV / JSON Yedək &amp; İdxal</h3>
+          <p class="muted">Excel/CSV faylını seçin (sütunlar: <code>name</code>/<code>ad</code>, <code>barcode</code>/<code>barkod</code>, <code>buyPrice</code>/<code>alış</code>, <code>sellPrice</code>/<code>satış</code>, <code>qty</code>/<code>say</code>).</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="csv-file" type="file" accept=".csv,text/csv" />
+            <button id="export-json-btn" type="button">JSON Yüklə</button>
+          </div>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border);" />
+        <div>
+          <h3 style="margin-top:0;">Profil Şifrələri (Kassir şifrəsizdir)</h3>
+          <div class="row-2" style="max-width:420px;">
+            <label>Admin şifrəsi <input id="set-pw-admin" type="password" placeholder="Yeni şifrə" /></label>
+            <label>Miko Shop şifrəsi <input id="set-pw-miko" type="password" placeholder="Yeni şifrə" /></label>
+          </div>
+          <button id="save-pws-btn" type="button" class="btn-primary" style="margin-top:8px;">Şifrələri yadda saxla</button>
         </div>
       </section>
     </main>
@@ -244,7 +318,7 @@
       </div>
     </div>
 
-    <!-- LOT PICKER MODAL (FOR MULTI-BATCH SALE) -->
+    <!-- LOT PICKER MODAL -->
     <div id="lot-modal" class="modal-bg hidden">
       <div class="modal">
         <h3 id="lot-modal-title" style="margin:0;">Partiya seçin</h3>
@@ -269,6 +343,7 @@
 
     <script>
       const KEY = "miko_pos_v1";
+      const PW_KEY = "miko_pos_pws_v1";
       const fmt = (n) => `₼${Number(n || 0).toFixed(2).replace(".", ",")}`;
       const num = (v) => { const n = Number(String(v ?? "").replace(",", ".")); return Number.isFinite(n) ? n : 0; };
       const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -280,12 +355,85 @@
           return { products: [], receipts: [], seq: 1 };
         }
       })();
+
+      let passwords = (() => {
+        try {
+          return JSON.parse(localStorage.getItem(PW_KEY)) || { Admin: "1234", "Miko Shop": "1234" };
+        } catch {
+          return { Admin: "1234", "Miko Shop": "1234" };
+        }
+      })();
+
+      let currentRole = null;
+      let pendingRole = null;
       let cart = [];
 
       function save() {
         localStorage.setItem(KEY, JSON.stringify(state));
         renderAll();
       }
+
+      function applyRoleUI(role) {
+        currentRole = role;
+        const isKassir = role === "Kassir";
+        document.getElementById("active-role-badge").textContent = role;
+        document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", isKassir));
+        document.getElementById("profile-screen").classList.add("hidden");
+        // Switch back to POS tab safely if Kassir
+        if (isKassir) {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("btn-primary", b.dataset.tab === "pos"));
+          ["pos", "stock", "receipts", "backup"].forEach((t) => {
+            document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== "pos");
+          });
+        }
+        renderAll();
+      }
+
+      // Profile picker events
+      document.querySelectorAll(".profile-card").forEach((card) => {
+        card.onclick = () => {
+          const role = card.dataset.role;
+          document.getElementById("pw-error").textContent = "";
+          if (role === "Kassir") {
+            applyRoleUI("Kassir");
+            return;
+          }
+          pendingRole = role;
+          document.getElementById("pw-label").textContent = `${role} şifrəsi`;
+          document.getElementById("pw-input").value = "";
+          document.getElementById("pw-panel").classList.remove("hidden");
+          document.getElementById("pw-input").focus();
+        };
+      });
+
+      function submitPw() {
+        if (!pendingRole) return;
+        const val = document.getElementById("pw-input").value;
+        if (val === passwords[pendingRole]) {
+          document.getElementById("pw-panel").classList.add("hidden");
+          applyRoleUI(pendingRole);
+        } else {
+          document.getElementById("pw-error").textContent = "Şifrə yanlışdır.";
+        }
+      }
+
+      document.getElementById("pw-submit-btn").onclick = submitPw;
+      document.getElementById("pw-input").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPw(); });
+      document.getElementById("switch-profile-btn").onclick = () => {
+        document.getElementById("pw-panel").classList.add("hidden");
+        document.getElementById("profile-screen").classList.remove("hidden");
+      };
+
+      document.getElementById("save-pws-btn").onclick = () => {
+        const a = document.getElementById("set-pw-admin").value.trim();
+        const m = document.getElementById("set-pw-miko").value.trim();
+        if (a) passwords.Admin = a;
+        if (m) passwords["Miko Shop"] = m;
+        localStorage.setItem(PW_KEY, JSON.stringify(passwords));
+        document.getElementById("set-pw-admin").value = "";
+        document.getElementById("set-pw-miko").value = "";
+        alert("Şifrələr yeniləndi.");
+      };
 
       function totalQty(p) {
         return (p.lots || []).reduce((s, l) => s + Number(l.qty || 0), 0);
@@ -381,7 +529,9 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn-primary";
-          btn.textContent = `Partiya ${l.lotId}: ${l.qty} ədəd (Alış: ${fmt(l.buyPrice)}, Tarix: ${l.date})`;
+          btn.textContent = currentRole === "Kassir"
+            ? `Partiya ${l.lotId}: ${l.qty} ədəd (Tarix: ${l.date})`
+            : `Partiya ${l.lotId}: ${l.qty} ədəd (Alış: ${fmt(l.buyPrice)}, Tarix: ${l.date})`;
           btn.onclick = () => { closeModals(); pushLotToCart(p, l); };
           box.appendChild(btn);
         });
@@ -419,13 +569,14 @@
         const tb = document.getElementById("cart-body");
         tb.innerHTML = "";
         let total = 0;
+        const isKassir = currentRole === "Kassir";
         cart.forEach((c, idx) => {
           const line = Math.max(0, c.sellPrice * c.qty - c.discount);
           total += line;
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${c.name}</td>
-            <td><span class="lot-pill">${c.lotId} (${fmt(c.buyPrice)})</span></td>
+            <td><span class="lot-pill">${isKassir ? c.lotId : `${c.lotId} (${fmt(c.buyPrice)})`}</span></td>
             <td><input type="number" min="1" max="${c.maxQty}" value="${c.qty}" style="width:60px;" data-i="${idx}" class="c-qty" /></td>
             <td><input type="number" min="0" step="0.01" value="${c.discount}" style="width:72px;" data-i="${idx}" class="c-disc" /></td>
             <td>${fmt(line)}</td>
@@ -465,6 +616,7 @@
           code,
           date: new Date().toISOString(),
           day: todayKey(),
+          soldBy: currentRole || "—",
           customerPhone: document.getElementById("cust-phone").value.trim(),
           customerName: document.getElementById("cust-name").value.trim(),
           items,
@@ -483,6 +635,7 @@
         const lines = [
           `MIKO SHOP — ÇEK: ${r.code}`,
           `Tarix: ${new Date(r.date).toLocaleString("az-AZ")}`,
+          `Satıcı: ${r.soldBy || "—"}`,
           `Müştəri: ${r.customerName || "—"} (${r.customerPhone || "—"})`,
           `Status: ${r.status}`,
           "--------------------------------",
@@ -525,11 +678,11 @@
         const rows = (await f.text()).split(/\r?\n/).filter(Boolean).map((l) => l.split(",").map((x) => x.replace(/^"|"$/g, "").trim()));
         const hdr = rows[0].map((h) => h.toLowerCase());
         const idx = (names) => hdr.findIndex((h) => names.includes(h));
-        const iName = Math.max(0, idx(["name", "ad", "product name", "məhsul"]));
+        const iName = Math.max(0, idx(["name", "ad", "product name", "məhsul", "adı"]));
         const iBar = idx(["barcode", "barkod"]);
-        const iBuy = idx(["buyprice", "alış", "buy"]);
-        const iSell = idx(["sellprice", "satış", "sell", "price"]);
-        const iQty = idx(["qty", "say", "stock", "qalıq"]);
+        const iBuy = idx(["buyprice", "alış", "buy", "alış qiyməti"]);
+        const iSell = idx(["sellprice", "satış", "sell", "price", "pərakəndə qiyməti"]);
+        const iQty = idx(["qty", "say", "stock", "qalıq", "qalanı"]);
         rows.slice(1).forEach((r) => {
           const name = r[iName];
           if (!name) return;
@@ -555,6 +708,7 @@
       };
 
       function renderAll() {
+        const isKassir = currentRole === "Kassir";
         const today = todayKey();
         const todayReceipts = state.receipts.filter((r) => r.day === today && r.status !== "Qaytarılıb");
         document.getElementById("kpi-sales").textContent = fmt(todayReceipts.reduce((s, r) => s + r.total, 0));
@@ -570,7 +724,9 @@
           .filter((p) => !pq || `${p.name} ${p.barcode || ""}`.toLowerCase().includes(pq))
           .forEach((p) => {
             const tr = document.createElement("tr");
-            const lotsHtml = (p.lots || []).filter((l) => l.qty > 0).map((l) => `<span class="lot-pill">${l.qty} əd @ ${fmt(l.buyPrice)}</span>`).join("");
+            const lotsHtml = (p.lots || []).filter((l) => l.qty > 0).map((l) =>
+              `<span class="lot-pill">${isKassir ? `${l.qty} əd` : `${l.qty} əd @ ${fmt(l.buyPrice)}`}</span>`
+            ).join("");
             tr.innerHTML = `<td><strong>${p.name}</strong><div class="muted">${p.barcode || ""}</div></td><td>${lotsHtml || "—"}</td><td>${fmt(p.sellPrice)}</td><td><button class="btn-primary btn-sm" type="button">+</button></td>`;
             tr.querySelector("button").onclick = () => addProductToCart(p);
             ptb.appendChild(tr);
@@ -602,7 +758,7 @@
               <td>${new Date(r.date).toLocaleString("az-AZ")}</td>
               <td>${r.customerName || "—"}<div class="muted">${r.customerPhone || ""}</div></td>
               <td>${fmt(r.total)}</td>
-              <td>${fmt(r.profit)}</td>
+              <td class="${isKassir ? "hidden" : ""}">${fmt(r.profit)}</td>
               <td>${r.status}</td>
               <td style="display:flex; gap:6px;">
                 <button class="btn-sm" onclick='showReceipt(${JSON.stringify(r.code).replace(/'/g, "&apos;")})'>Çek</button>
