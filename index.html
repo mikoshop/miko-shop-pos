@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Miko Shop POS — GBS Stilində</title>
+    <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
     <style>
       :root {
         --bg: #f1f5f9;
@@ -94,6 +95,13 @@
       .receipt-box {
         white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace;
         background: #f8fafc; border: 1px dashed var(--border); padding: 12px; border-radius: 10px;
+      }
+      #camera-video {
+        width: 100%;
+        max-height: 340px;
+        border-radius: 12px;
+        background: #0f172a;
+        object-fit: cover;
       }
       /* Auth & Profile picker overlays */
       .gate-screen {
@@ -200,8 +208,9 @@
       <!-- TAB 1: POS -->
       <section id="tab-pos" class="grid-pos">
         <div class="card">
-          <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input id="pos-search" type="search" placeholder="Barkod oxut və ya ad yaz..." style="flex:1;" autofocus />
+          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <input id="pos-search" type="search" placeholder="Barkod oxut (skaner/kamera) və ya ad yaz..." style="flex:1; min-width:200px;" autofocus />
+            <button id="open-camera-btn" class="btn-primary" type="button">Kamera</button>
           </div>
           <div style="overflow-x:auto;">
             <table>
@@ -288,6 +297,21 @@
       </section>
     </main>
 
+    <!-- CAMERA BARCODE SCANNER MODAL -->
+    <div id="camera-modal" class="modal-bg hidden">
+      <div class="modal">
+        <h3 style="margin:0;">Kamera Barkod Skaneri</h3>
+        <select id="camera-select"></select>
+        <video id="camera-video" playsinline muted autoplay></video>
+        <div id="camera-status" class="muted">Kamera hazırlanır...</div>
+        <div style="display:flex; gap:8px;">
+          <input id="manual-barcode-input" type="text" placeholder="Əl ilə barkod daxil et..." style="flex:1;" />
+          <button id="manual-barcode-btn" class="btn-primary" type="button">Tap</button>
+        </div>
+        <button id="close-camera-btn" type="button">Kameranı bağla</button>
+      </div>
+    </div>
+
     <!-- RECEIVE CHOICE MODAL -->
     <div id="receive-choice-modal" class="modal-bg hidden">
       <div class="modal">
@@ -372,13 +396,12 @@
 
       const ALLOWED_EMAIL = "mikoshopofficial@gmail.com";
 
-      // Uses existing miko-shop-c7be8 Firebase project config; replace apiKey/appId if your repo uses separate values
       const firebaseConfig = {
-  apiKey: "AIzaSyCqBQbm2BOUtq7B4leP7t_chX36xI8yIKU",
-  authDomain: "miko-shop-c7be8.firebaseapp.com",
-  projectId: "miko-shop-c7be8",
-  appId: "1:635128140334:web:c408b6b722eb3bf72205bf",
-};
+        apiKey: "AIzaSyCqBQbm2BOUtq7B4leP7t_chX36xI8yIKU",
+        authDomain: "miko-shop-c7be8.firebaseapp.com",
+        projectId: "miko-shop-c7be8",
+        appId: "1:635128140334:web:c408b6b722eb3bf72205bf",
+      };[cite: 9]
 
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
@@ -400,6 +423,7 @@
       };
 
       async function doSignOut() {
+        stopCamera();
         currentRole = null;
         pendingRole = null;
         profileScreen.classList.add("hidden");
@@ -527,7 +551,10 @@
       }
 
       function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
-      function closeModals() { document.querySelectorAll(".modal-bg").forEach((m) => m.classList.add("hidden")); }
+      function closeModals() {
+        stopCamera();
+        document.querySelectorAll(".modal-bg").forEach((m) => m.classList.add("hidden"));
+      }
       document.querySelectorAll(".close-modal-btn").forEach((b) => (b.onclick = closeModals));
 
       document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -599,6 +626,153 @@
         closeModals();
       };
 
+      function handleBarcodeScan(code) {
+        const clean = String(code || "").trim().toLowerCase();
+        if (!clean) return;
+        const match = state.products.find((p) => (p.barcode || "").trim().toLowerCase() === clean);
+        if (match) {
+          addProductToCart(match);
+          document.getElementById("pos-search").value = "";
+        } else {
+          document.getElementById("pos-search").value = clean;
+          renderAll();
+          alert(`Barkod tapılmadı: ${clean}`);
+        }
+      }
+
+      // Camera barcode scanner (Android Chrome BarcodeDetector + iPhone 16 Safari / ZXing fallback)
+      let camStream = null;
+      let camRaf = null;
+      let zxingReader = null;
+      let lastScannedCode = "";
+      let lastScannedAt = 0;
+
+      function stopCamera() {
+        if (camRaf) { cancelAnimationFrame(camRaf); camRaf = null; }
+        if (zxingReader) {
+          try { zxingReader.reset(); } catch {}
+          zxingReader = null;
+        }
+        if (camStream) {
+          camStream.getTracks().forEach((t) => t.stop());
+          camStream = null;
+        }
+      }
+
+      async function listCameras() {
+        const sel = document.getElementById("camera-select");
+        if (!navigator.mediaDevices?.enumerateDevices) return;
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cams = devices.filter((d) => d.kind === "videoinput");
+        sel.innerHTML = "";
+        cams.forEach((c, i) => {
+          const label = c.label || `Kamera ${i + 1}`;
+          sel.add(new Option(label, c.deviceId));
+        });
+      }
+
+      async function startCamera(preferredDeviceId = "") {
+        stopCamera();
+        const video = document.getElementById("camera-video");
+        const status = document.getElementById("camera-status");
+        if (!navigator.mediaDevices?.getUserMedia) {
+          status.textContent = "Bu brauzer kameranı dəstəkləmir. Barkodu əl ilə yazın.";
+          return;
+        }
+        try {
+          const constraints = preferredDeviceId
+            ? { video: { deviceId: { exact: preferredDeviceId } }, audio: false }
+            : { video: { facingMode: { ideal: "environment" } }, audio: false };
+          camStream = await navigator.mediaDevices.getUserMedia(constraints);
+          video.srcObject = camStream;
+          await video.play();
+          await listCameras();
+          status.textContent = "Barkodu kameraya tutun...";
+
+          const onDetected = (code) => {
+            const now = Date.now();
+            if (code === lastScannedCode && now - lastScannedAt < 1400) return;
+            lastScannedCode = code;
+            lastScannedAt = now;
+            closeModals();
+            handleBarcodeScan(code);
+          };
+
+          if ("BarcodeDetector" in window) {
+            const detector = new window.BarcodeDetector({
+              formats: ["ean_13", "ean_8", "code_128", "code_39", "upc_a", "upc_e", "qr_code"],
+            });
+            const tick = async () => {
+              if (!camStream) return;
+              try {
+                const codes = await detector.detect(video);
+                if (codes && codes.length && codes[0].rawValue) {
+                  onDetected(codes[0].rawValue);
+                  return;
+                }
+              } catch {}
+              camRaf = requestAnimationFrame(tick);
+            };
+            tick();
+          } else if (window.ZXing?.BrowserMultiFormatReader) {
+            zxingReader = new window.ZXing.BrowserMultiFormatReader();
+            zxingReader.decodeFromVideoElementContinuously(video, (result) => {
+              if (result?.getText) onDetected(result.getText());
+            });
+          } else {
+            status.textContent = "Avtomatik oxuyucu yüklənmədi; barkodu əl ilə daxil edin.";
+          }
+        } catch (err) {
+          status.textContent = `Kamera açılmadı: ${err?.message || "icazə verilmədi"}`;
+        }
+      }
+
+      document.getElementById("open-camera-btn").onclick = () => {
+        openModal("camera-modal");
+        startCamera();
+      };
+      document.getElementById("camera-select").onchange = (e) => startCamera(e.target.value);
+      document.getElementById("close-camera-btn").onclick = closeModals;
+      document.getElementById("manual-barcode-btn").onclick = () => {
+        const val = document.getElementById("manual-barcode-input").value.trim();
+        if (!val) return;
+        closeModals();
+        handleBarcodeScan(val);
+      };
+
+      // Laptop USB/Bluetooth barcode scanner (keyboard-wedge detection)
+      let scanBuf = "";
+      let lastKeyTime = 0;
+      document.addEventListener("keydown", (e) => {
+        if (currentRole === null) return;
+        const active = document.activeElement;
+        const isPosSearch = active && active.id === "pos-search";
+        const isOtherInput = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT") && !isPosSearch;
+
+        if (isPosSearch && e.key === "Enter") {
+          e.preventDefault();
+          handleBarcodeScan(active.value);
+          return;
+        }
+        if (isOtherInput) return;
+
+        const now = Date.now();
+        if (now - lastKeyTime > 70) scanBuf = "";
+        lastKeyTime = now;
+
+        if (e.key === "Enter") {
+          if (scanBuf.length >= 4) {
+            const code = scanBuf;
+            scanBuf = "";
+            handleBarcodeScan(code);
+          } else {
+            scanBuf = "";
+          }
+        } else if (e.key.length === 1) {
+          scanBuf += e.key;
+        }
+      });
+
       function addProductToCart(p) {
         const activeLots = (p.lots || []).filter((l) => l.qty > 0);
         if (!activeLots.length) return alert("Anbarda qalıq yoxdur.");
@@ -640,14 +814,6 @@
         }
         renderCart();
       }
-
-      document.getElementById("pos-search").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          const q = e.target.value.trim().toLowerCase();
-          const match = state.products.find((p) => (p.barcode || "").toLowerCase() === q);
-          if (match) { addProductToCart(match); e.target.value = ""; }
-        }
-      });
 
       function renderCart() {
         const tb = document.getElementById("cart-body");
