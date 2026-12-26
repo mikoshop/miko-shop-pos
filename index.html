@@ -2,7 +2,7 @@
 <html lang="az">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
     <title>Miko Shop POS — GBS Stilində</title>
     <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
     <style>
@@ -19,81 +19,129 @@
         --radius: 12px;
       }
       * { box-sizing: border-box; }
-      body {
+      html, body {
         margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
         background: var(--bg);
         color: var(--text);
+        font-size: 15px;
       }
       header {
         background: var(--card);
         border-bottom: 1px solid var(--border);
-        padding: 12px 18px;
+        padding: 10px 14px;
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px;
         align-items: center;
         justify-content: space-between;
         position: sticky;
         top: 0;
         z-index: 20;
+        width: 100%;
       }
-      .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); display:flex; align-items:center; gap:8px; }
+      .brand { font-weight: 800; font-size: 1.05rem; color: var(--accent); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
       .role-badge {
-        background: #e2e8f0; color: #0f172a; font-size: 0.78rem; font-weight: 700;
-        padding: 3px 9px; border-radius: 999px;
+        background: #e2e8f0; color: #0f172a; font-size: 0.75rem; font-weight: 700;
+        padding: 2px 8px; border-radius: 999px;
       }
       .sync-badge {
         background: #f0fdfa; color: var(--accent-2); border: 1px solid #99f6e4;
-        font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+        font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 999px;
       }
-      .tabs, .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .tabs, .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
       button, input, select {
         font: inherit;
         border-radius: 9px;
         border: 1px solid var(--border);
-        padding: 8px 11px;
+        padding: 8px 10px;
         background: #fff;
         color: var(--text);
+        max-width: 100%;
       }
       button { cursor: pointer; font-weight: 600; }
       .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
       .btn-primary:hover { background: var(--accent-2); }
       .btn-warn { background: #fef3c7; color: var(--warn); border-color: #f59e0b; }
       .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fca5a5; }
-      .btn-sm { padding: 5px 9px; font-size: 0.84rem; }
-      .wrap { max-width: 1400px; margin: 16px auto; padding: 0 14px 48px; display: grid; gap: 14px; }
-      .grid-pos { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
-      @media (max-width: 920px) { .grid-pos { grid-template-columns: 1fr; } }
+      .btn-sm { padding: 5px 9px; font-size: 0.82rem; }
+      .wrap {
+        width: 100%;
+        max-width: 1400px;
+        margin: 12px auto;
+        padding: 0 10px 48px;
+        display: grid;
+        gap: 12px;
+      }
+      .grid-pos {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+      }
       .card {
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 14px;
+        padding: 12px;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
       }
-      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-      .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc; }
-      .kpi small { color: var(--muted); display: block; }
-      .kpi strong { font-size: 1.15rem; }
-      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-      th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; white-space: nowrap; }
-      td.wrap-cell, th.wrap-cell { white-space: normal; min-width: 180px; }
-      .muted { color: var(--muted); font-size: 0.82rem; }
-      .hidden { display: none !important; }
-      .lot-pill {
+      .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; min-width: 0; }
+      .kpi small { color: var(--muted); display: block; font-size: 0.78rem; }
+      .kpi strong { font-size: 1.1rem; word-break: break-word; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+      th, td {
+        padding: 8px 9px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      th { background: #f8fafc; font-weight: 700; color: #334155; }
+      td.wrap-cell, th.wrap-cell { white-space: normal; min-width: 160px; max-width: 260px; }
+      .price-buy {
         display: inline-block;
-        background: #e2e8f0;
-        border-radius: 6px;
-        padding: 2px 6px;
-        font-size: 0.77rem;
-        margin: 1px 3px 1px 0;
+        background: #fef3c7;
+        color: #b45309;
+        border: 1px solid #fcd34d;
+        border-radius: 7px;
+        padding: 3px 7px;
+        font-weight: 700;
       }
+      .price-sell {
+        display: inline-block;
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+        border-radius: 7px;
+        padding: 3px 7px;
+        font-weight: 700;
+      }
+      .muted { color: var(--muted); font-size: 0.8rem; }
+      .hidden { display: none !important; }
       .modal-bg {
         position: fixed; inset: 0; background: rgba(15,23,42,.55);
-        display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+        display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 50;
       }
       .modal {
-        background: #fff; border-radius: 14px; padding: 18px; width: min(560px, 100%);
+        background: #fff; border-radius: 14px; padding: 16px; width: min(560px, 100%);
         max-height: 90vh; overflow-y: auto; display: grid; gap: 10px;
       }
       .modal label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
@@ -104,31 +152,44 @@
       }
       #camera-video {
         width: 100%;
-        max-height: 340px;
+        max-height: 320px;
         border-radius: 12px;
         background: #0f172a;
         object-fit: cover;
       }
       .gate-screen {
         position: fixed; inset: 0; background: var(--bg); z-index: 100;
-        display: flex; align-items: center; justify-content: center; padding: 18px;
+        display: flex; align-items: center; justify-content: center; padding: 14px;
       }
       #profile-screen { z-index: 90; }
       .profile-box {
         background: #fff; border: 1px solid var(--border); border-radius: 18px;
-        padding: 26px; width: min(560px, 100%); text-align: center; display: grid; gap: 16px;
+        padding: 22px; width: min(560px, 100%); text-align: center; display: grid; gap: 14px;
         box-shadow: 0 12px 32px rgba(15,23,42,.08);
       }
-      .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      @media (max-width: 560px) { .profile-grid { grid-template-columns: 1fr; } }
+      .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .profile-card {
-        border: 1px solid var(--border); border-radius: 14px; padding: 18px 12px;
+        border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px;
         background: #f8fafc; cursor: pointer; display: grid; gap: 6px; transition: .15s;
       }
-      .profile-card:hover { border-color: var(--accent); background: #f0fdfa; transform: translateY(-2px); }
-      .profile-card strong { font-size: 1.05rem; color: var(--text); }
-      .profile-card span { font-size: 0.8rem; color: var(--muted); }
+      .profile-card:hover { border-color: var(--accent); background: #f0fdfa; }
+      .profile-card strong { font-size: 1rem; color: var(--text); }
+      .profile-card span { font-size: 0.78rem; color: var(--muted); }
       .pw-row { display: grid; gap: 8px; text-align: left; }
+
+      @media (max-width: 920px) {
+        .grid-pos { grid-template-columns: 1fr; }
+        .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 600px) {
+        header { padding: 10px; }
+        .tabs, .actions { width: 100%; }
+        .tabs button, .actions button { flex: 1 1 auto; text-align: center; font-size: 0.82rem; padding: 7px 8px; }
+        .row-2 { grid-template-columns: 1fr; }
+        .profile-grid { grid-template-columns: 1fr; }
+        table { font-size: 0.8rem; }
+        th, td { padding: 7px 6px; }
+      }
     </style>
   </head>
   <body>
@@ -213,18 +274,22 @@
       <section id="tab-pos" class="grid-pos">
         <div class="card">
           <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-            <input id="pos-search" type="search" placeholder="Barkod oxut (skaner/kamera) və ya ad yaz..." style="flex:1; min-width:200px;" autofocus />
+            <input id="pos-search" type="search" placeholder="Barkod oxut və ya ad yaz..." style="flex:1; min-width:160px;" autofocus />
             <button id="open-camera-btn" class="btn-primary" type="button">Kamera</button>
           </div>
-          <div style="overflow-x:auto;">
+          <div class="table-scroll">
             <table>
               <thead>
                 <tr>
                   <th>Barkod</th>
+                  <th>Əlavə Barkod</th>
                   <th>Bölmə</th>
+                  <th>Malın Kodu</th>
                   <th class="wrap-cell">Adı</th>
-                  <th>Partiyalar</th>
-                  <th>Satış</th>
+                  <th class="wrap-cell">İzahat</th>
+                  <th>Qalanı</th>
+                  <th class="admin-only">Alış Qiyməti</th>
+                  <th>Pərakəndə Qiyməti</th>
                   <th></th>
                 </tr>
               </thead>
@@ -236,15 +301,17 @@
         <div class="card">
           <h3 style="margin:0 0 8px;">Cari Çek</h3>
           <div class="row-2" style="margin-bottom:8px;">
-            <input id="cust-phone" type="tel" placeholder="Müştəri nömrəsi (məs: 050...)" />
+            <input id="cust-phone" type="tel" placeholder="Müştəri nömrəsi" />
             <input id="cust-name" type="text" placeholder="Müştəri adı" />
           </div>
-          <table>
-            <thead>
-              <tr><th>Mal</th><th>Partiya</th><th>Say</th><th>Endirim (₼)</th><th>Cəm</th><th></th></tr>
-            </thead>
-            <tbody id="cart-body"></tbody>
-          </table>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Mal</th><th>Say</th><th>Endirim (₼)</th><th>Cəm</th><th></th></tr>
+              </thead>
+              <tbody id="cart-body"></tbody>
+            </table>
+          </div>
           <div style="margin-top:12px; display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem;">
             <span>Yekun:</span>
             <span id="cart-total">₼0,00</span>
@@ -256,13 +323,13 @@
         </div>
       </section>
 
-      <!-- TAB 2: STOCK (side-by-side CSV columns, omitting "Əlavə olunan tarix") -->
+      <!-- TAB 2: STOCK -->
       <section id="tab-stock" class="card hidden">
         <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <input id="stock-search" type="search" placeholder="Axtar: Barkod, Əlavə Barkod, Bölmə, Adı, Malın Kodu..." style="flex:1; min-width:240px;" />
+          <input id="stock-search" type="search" placeholder="Axtar: Barkod, Əlavə Barkod, Bölmə, Malın Kodu, Adı..." style="flex:1; min-width:180px;" />
           <button id="open-add-product-btn" class="btn-primary" type="button">+ Məhsul Əlavə Et</button>
         </div>
-        <div style="overflow-x:auto;">
+        <div class="table-scroll">
           <table>
             <thead>
               <tr>
@@ -273,8 +340,8 @@
                 <th class="wrap-cell">Adı</th>
                 <th class="wrap-cell">İzahat</th>
                 <th>Qalanı</th>
-                <th>Alış / Partiyalar</th>
-                <th>Pərakəndə</th>
+                <th>Alış Qiyməti</th>
+                <th>Pərakəndə Qiyməti</th>
                 <th>Əməliyyat</th>
               </tr>
             </thead>
@@ -286,9 +353,9 @@
       <!-- TAB 3: RECEIPTS & RETURNS -->
       <section id="tab-receipts" class="card hidden">
         <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <input id="receipt-lookup" type="search" placeholder="Çek kodu (CHK-...) və ya müştəri nömrəsi ilə axtar..." style="flex:1; min-width:240px;" />
+          <input id="receipt-lookup" type="search" placeholder="Çek kodu (CHK-...) və ya müştəri nömrəsi..." style="flex:1; min-width:180px;" />
         </div>
-        <div style="overflow-x:auto;">
+        <div class="table-scroll">
           <table>
             <thead>
               <tr><th>Çek №</th><th>Tarix</th><th>Müştəri</th><th>Məbləğ</th><th class="admin-only">Qazanc</th><th>Status</th><th></th></tr>
@@ -310,6 +377,7 @@
             <input id="csv-file" type="file" accept=".csv,text/csv" />
             <button id="export-json-btn" type="button">JSON Yüklə</button>
             <button id="sync-now-btn" class="btn-primary" type="button">İndi Cloud-a Yaz</button>
+            <button id="clear-products-btn" class="btn-danger" type="button">Bütün Məhsulları Təmizlə</button>
           </div>
         </div>
         <hr style="border:none; border-top:1px solid var(--border);" />
@@ -362,7 +430,7 @@
           <label>Əlavə olunacaq say <input id="rec-add-qty" type="number" min="1" value="10" /></label>
           <label>Alış Qiyməti (₼) <input id="rec-buy-price" type="number" step="0.01" min="0" /></label>
         </div>
-        <label>Pərakəndə qiyməti (₼) <input id="rec-sell-price" type="number" step="0.01" min="0" /></label>
+        <label>Pərakəndə Qiyməti (₼) <input id="rec-sell-price" type="number" step="0.01" min="0" /></label>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="close-modal-btn" type="button">Ləğv et</button>
           <button id="save-rec-catalog-btn" class="btn-primary" type="button">Qəbul et</button>
@@ -388,7 +456,7 @@
           <label>Alış Qiyməti (₼) <input id="new-buy" type="number" step="0.01" min="0" value="0" required /></label>
         </div>
         <div class="row-2">
-          <label>Pərakəndə qiyməti (₼) <input id="new-sell" type="number" step="0.01" min="0" value="0" required /></label>
+          <label>Pərakəndə Qiyməti (₼) <input id="new-sell" type="number" step="0.01" min="0" value="0" required /></label>
           <label>İzahat <input id="new-note" type="text" placeholder="Opsional" /></label>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -413,10 +481,13 @@
           <label>Malın Kodu <input id="edit-sku" type="text" /></label>
         </div>
         <div class="row-2">
+          <label>Qalanı (Say) <input id="edit-qty" type="number" min="0" /></label>
           <label>Alış Qiyməti (₼) <input id="edit-buy" type="number" step="0.01" min="0" /></label>
-          <label>Pərakəndə qiyməti (₼) <input id="edit-sell" type="number" step="0.01" min="0" /></label>
         </div>
-        <label>İzahat <input id="edit-note" type="text" /></label>
+        <div class="row-2">
+          <label>Pərakəndə Qiyməti (₼) <input id="edit-sell" type="number" step="0.01" min="0" /></label>
+          <label>İzahat <input id="edit-note" type="text" /></label>
+        </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="close-modal-btn" type="button">Ləğv et</button>
           <button id="save-edit-prod-btn" class="btn-primary" type="button">Yadda saxla</button>
@@ -428,7 +499,7 @@
     <div id="lot-modal" class="modal-bg hidden">
       <div class="modal">
         <h3 id="lot-modal-title" style="margin:0;">Partiya seçin</h3>
-        <p class="muted" style="margin:0;">Hansı partiyadan satış edilsin?</p>
+        <p class="muted" style="margin:0;">Hansı alış qiymətindən satış edilsin?</p>
         <div id="lot-options" style="display:grid; gap:8px;"></div>
         <button class="close-modal-btn" type="button">Ləğv et</button>
       </div>
@@ -560,6 +631,12 @@
       }
 
       document.getElementById("sync-now-btn").onclick = () => syncToCloud(true);
+      document.getElementById("clear-products-btn").onclick = () => {
+        if (!confirm("Bütün məhsulları silmək istəyirsiniz? (Çeklər qalacaq)")) return;
+        state.products = [];
+        save();
+        alert("Bütün məhsullar təmizləndi. İndi CSV faylını yenidən idxal edin.");
+      };
 
       document.getElementById("google-signin-btn").onclick = async () => {
         authError.textContent = "";
@@ -677,6 +754,14 @@
         return (p.lots || []).reduce((s, l) => s + Number(l.qty || 0), 0);
       }
 
+      function buyPriceDisplay(p) {
+        const active = (p.lots || []).filter((l) => l.qty > 0);
+        const list = active.length ? active : (p.lots || []);
+        if (!list.length) return "₼0,00";
+        const uniq = [...new Set(list.map((l) => Number(l.buyPrice || 0).toFixed(2)))];
+        return uniq.map((v) => fmt(v)).join(" / ");
+      }
+
       function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
       function closeModals() {
         stopCamera();
@@ -707,8 +792,7 @@
         const syncInfo = () => {
           const p = state.products.find((x) => x.id === sel.value);
           if (!p) return;
-          const lotsTxt = (p.lots || []).map((l) => `${l.qty} əd @ ${fmt(l.buyPrice)}`).join(" | ");
-          document.getElementById("rec-current-info").textContent = `Mövcud qalıq: ${totalQty(p)} (${lotsTxt})`;
+          document.getElementById("rec-current-info").textContent = `Mövcud qalıq: ${totalQty(p)} | Alış: ${buyPriceDisplay(p)}`;
           document.getElementById("rec-sell-price").value = p.sellPrice ?? "";
         };
         sel.onchange = syncInfo;
@@ -756,13 +840,7 @@
         const sellPrice = num(document.getElementById("new-sell").value);
         state.products.push({
           id: "P" + Date.now() + Math.random().toString(36).slice(2, 5),
-          name,
-          barcode,
-          altBarcode,
-          category,
-          sku,
-          note,
-          sellPrice,
+          name, barcode, altBarcode, category, sku, note, sellPrice,
           lots: qty > 0 ? [{ lotId: "L1", qty, buyPrice, date: todayKey() }] : [],
         });
         save();
@@ -779,6 +857,7 @@
         document.getElementById("edit-category").value = p.category || "";
         document.getElementById("edit-sku").value = p.sku || "";
         document.getElementById("edit-note").value = p.note || "";
+        document.getElementById("edit-qty").value = totalQty(p);
         const latestBuy = p.lots?.length ? p.lots[p.lots.length - 1].buyPrice : 0;
         document.getElementById("edit-buy").value = latestBuy ?? 0;
         document.getElementById("edit-sell").value = p.sellPrice ?? 0;
@@ -796,11 +875,14 @@
         p.sku = document.getElementById("edit-sku").value.trim();
         p.note = document.getElementById("edit-note").value.trim();
         p.sellPrice = num(document.getElementById("edit-sell").value);
+        const qtyVal = Math.max(0, Math.floor(num(document.getElementById("edit-qty").value)));
         const buyVal = num(document.getElementById("edit-buy").value);
         if (p.lots?.length) {
           p.lots[p.lots.length - 1].buyPrice = buyVal;
-        } else if (buyVal > 0) {
-          p.lots = [{ lotId: "L1", qty: 0, buyPrice: buyVal, date: todayKey() }];
+          const diff = qtyVal - totalQty(p);
+          p.lots[p.lots.length - 1].qty = Math.max(0, (p.lots[p.lots.length - 1].qty || 0) + diff);
+        } else {
+          p.lots = [{ lotId: "L1", qty: qtyVal, buyPrice: buyVal, date: todayKey() }];
         }
         save();
         closeModals();
@@ -857,9 +939,7 @@
         const devices = await navigator.mediaDevices.enumerateDevices();
         const cams = devices.filter((d) => d.kind === "videoinput");
         sel.innerHTML = "";
-        cams.forEach((c, i) => {
-          sel.add(new Option(c.label || `Kamera ${i + 1}`, c.deviceId));
-        });
+        cams.forEach((c, i) => sel.add(new Option(c.label || `Kamera ${i + 1}`, c.deviceId)));
       }
 
       async function startCamera(preferredDeviceId = "") {
@@ -931,7 +1011,7 @@
         handleBarcodeScan(val);
       };
 
-      // Laptop USB/Bluetooth barcode scanner (keyboard-wedge detection)
+      // Laptop USB/Bluetooth scanner
       let scanBuf = "";
       let lastKeyTime = 0;
       document.addEventListener("keydown", (e) => {
@@ -939,38 +1019,21 @@
         const active = document.activeElement;
         const isPosSearch = active && active.id === "pos-search";
         const isOtherInput = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT") && !isPosSearch;
-
-        if (isPosSearch && e.key === "Enter") {
-          e.preventDefault();
-          handleBarcodeScan(active.value);
-          return;
-        }
+        if (isPosSearch && e.key === "Enter") { e.preventDefault(); handleBarcodeScan(active.value); return; }
         if (isOtherInput) return;
-
         const now = Date.now();
         if (now - lastKeyTime > 70) scanBuf = "";
         lastKeyTime = now;
-
         if (e.key === "Enter") {
-          if (scanBuf.length >= 4) {
-            const code = scanBuf;
-            scanBuf = "";
-            handleBarcodeScan(code);
-          } else {
-            scanBuf = "";
-          }
-        } else if (e.key.length === 1) {
-          scanBuf += e.key;
-        }
+          if (scanBuf.length >= 4) { const code = scanBuf; scanBuf = ""; handleBarcodeScan(code); }
+          else scanBuf = "";
+        } else if (e.key.length === 1) scanBuf += e.key;
       });
 
       function addProductToCart(p) {
         const activeLots = (p.lots || []).filter((l) => l.qty > 0);
         if (!activeLots.length) return alert("Anbarda qalıq yoxdur.");
-        if (activeLots.length === 1) {
-          pushLotToCart(p, activeLots[0]);
-          return;
-        }
+        if (activeLots.length === 1) { pushLotToCart(p, activeLots[0]); return; }
         document.getElementById("lot-modal-title").textContent = `${p.name} (Ümumi: ${totalQty(p)} əd)`;
         const box = document.getElementById("lot-options");
         box.innerHTML = "";
@@ -979,8 +1042,8 @@
           btn.type = "button";
           btn.className = "btn-primary";
           btn.textContent = currentRole === "Kassir"
-            ? `Partiya ${l.lotId}: ${l.qty} ədəd (Tarix: ${l.date})`
-            : `Partiya ${l.lotId}: ${l.qty} ədəd (Alış: ${fmt(l.buyPrice)}, Tarix: ${l.date})`;
+            ? `${l.qty} ədəd (Tarix: ${l.date})`
+            : `${l.qty} ədəd (Alış: ${fmt(l.buyPrice)}, Tarix: ${l.date})`;
           btn.onclick = () => { closeModals(); pushLotToCart(p, l); };
           box.appendChild(btn);
         });
@@ -993,14 +1056,8 @@
           if (existing.qty < lot.qty) existing.qty += 1;
         } else {
           cart.push({
-            productId: p.id,
-            name: p.name,
-            lotId: lot.lotId,
-            maxQty: lot.qty,
-            qty: 1,
-            buyPrice: lot.buyPrice,
-            sellPrice: p.sellPrice,
-            discount: 0,
+            productId: p.id, name: p.name, lotId: lot.lotId, maxQty: lot.qty,
+            qty: 1, buyPrice: lot.buyPrice, sellPrice: p.sellPrice, discount: 0,
           });
         }
         renderCart();
@@ -1010,17 +1067,15 @@
         const tb = document.getElementById("cart-body");
         tb.innerHTML = "";
         let total = 0;
-        const isKassir = currentRole === "Kassir";
         cart.forEach((c, idx) => {
           const line = Math.max(0, c.sellPrice * c.qty - c.discount);
           total += line;
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${c.name}</td>
-            <td><span class="lot-pill">${isKassir ? c.lotId : `${c.lotId} (${fmt(c.buyPrice)})`}</span></td>
-            <td><input type="number" min="1" max="${c.maxQty}" value="${c.qty}" style="width:60px;" data-i="${idx}" class="c-qty" /></td>
-            <td><input type="number" min="0" step="0.01" value="${c.discount}" style="width:72px;" data-i="${idx}" class="c-disc" /></td>
-            <td>${fmt(line)}</td>
+            <td class="wrap-cell">${c.name}</td>
+            <td><input type="number" min="1" max="${c.maxQty}" value="${c.qty}" style="width:56px;" data-i="${idx}" class="c-qty" /></td>
+            <td><input type="number" min="0" step="0.01" value="${c.discount}" style="width:66px;" data-i="${idx}" class="c-disc" /></td>
+            <td><span class="price-sell">${fmt(line)}</span></td>
             <td><button type="button" class="btn-danger btn-sm c-rm" data-i="${idx}">×</button></td>`;
           tb.appendChild(tr);
         });
@@ -1054,16 +1109,11 @@
 
         const code = `CHK-${String(state.seq++).padStart(6, "0")}`;
         const receipt = {
-          code,
-          date: new Date().toISOString(),
-          day: todayKey(),
+          code, date: new Date().toISOString(), day: todayKey(),
           soldBy: currentRole || "—",
           customerPhone: document.getElementById("cust-phone").value.trim(),
           customerName: document.getElementById("cust-name").value.trim(),
-          items,
-          total,
-          profit,
-          status: "Tamamlandı",
+          items, total, profit, status: "Tamamlandı",
         };
         state.receipts.unshift(receipt);
         cart = [];
@@ -1080,7 +1130,7 @@
           `Müştəri: ${r.customerName || "—"} (${r.customerPhone || "—"})`,
           `Status: ${r.status}`,
           "--------------------------------",
-          ...r.items.map((i) => `${i.name} [${i.lotId}] x${i.qty} | End: ${fmt(i.discount)} | ${fmt(i.lineTotal)}`),
+          ...r.items.map((i) => `${i.name} x${i.qty} | End: ${fmt(i.discount)} | ${fmt(i.lineTotal)}`),
           "--------------------------------",
           `YEKUN: ${fmt(r.total)}`,
         ];
@@ -1113,19 +1163,15 @@
 
       function splitCsvLine(line, delim) {
         const out = [];
-        let cur = "";
-        let inQuotes = false;
+        let cur = "", inQuotes = false;
         for (let i = 0; i < line.length; i++) {
           const ch = line[i];
           if (ch === '"') {
             if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
             else inQuotes = !inQuotes;
           } else if (ch === delim && !inQuotes) {
-            out.push(cur.trim());
-            cur = "";
-          } else {
-            cur += ch;
-          }
+            out.push(cur.trim()); cur = "";
+          } else cur += ch;
         }
         out.push(cur.trim());
         return out;
@@ -1137,8 +1183,12 @@
         const raw = (await f.text()).replace(/^\uFEFF/, "");
         const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
         if (!lines.length) return;
-        const delim = lines[0].includes(";") ? ";" : ",";
-        const hdr = splitCsvLine(lines[0], delim).map((h) => h.toLowerCase().replace(/\s+/g, " "));
+        const headerLine = lines[0];
+        const semiCount = (headerLine.match(/;/g) || []).length;
+        const commaCount = (headerLine.match(/,/g) || []).length;
+        const delim = semiCount >= commaCount ? ";" : ",";
+
+        const hdr = splitCsvLine(headerLine, delim).map((h) => h.toLowerCase().replace(/\s+/g, " "));
         const idx = (names) => hdr.findIndex((h) => names.includes(h));
 
         // Intentionally ignores "əlavə olunan tarix"
@@ -1171,7 +1221,7 @@
           });
         });
         save();
-        alert("CSV idxal olundu və Cloud-a göndərildi.");
+        alert("CSV düzgün sütunlarla idxal olundu və Cloud-a göndərildi.");
       };
 
       document.getElementById("export-json-btn").onclick = () => {
@@ -1195,18 +1245,19 @@
         const ptb = document.getElementById("pos-catalog-body");
         ptb.innerHTML = "";
         state.products
-          .filter((p) => !pq || `${p.barcode || ""} ${p.altBarcode || ""} ${p.category || ""} ${p.name} ${p.sku || ""}`.toLowerCase().includes(pq))
+          .filter((p) => !pq || `${p.barcode || ""} ${p.altBarcode || ""} ${p.category || ""} ${p.sku || ""} ${p.name} ${p.note || ""}`.toLowerCase().includes(pq))
           .forEach((p) => {
             const tr = document.createElement("tr");
-            const lotsHtml = (p.lots || []).filter((l) => l.qty > 0).map((l) =>
-              `<span class="lot-pill">${isKassir ? `${l.qty} əd` : `${l.qty} əd @ ${fmt(l.buyPrice)}`}</span>`
-            ).join("");
             tr.innerHTML = `
               <td>${p.barcode || "—"}</td>
+              <td>${p.altBarcode || "—"}</td>
               <td>${p.category || "—"}</td>
+              <td>${p.sku || "—"}</td>
               <td class="wrap-cell"><strong>${p.name}</strong></td>
-              <td>${lotsHtml || "—"}</td>
-              <td>${fmt(p.sellPrice)}</td>
+              <td class="wrap-cell">${p.note || "—"}</td>
+              <td>${totalQty(p)}</td>
+              <td class="${isKassir ? "hidden" : ""}"><span class="price-buy">${buyPriceDisplay(p)}</span></td>
+              <td><span class="price-sell">${fmt(p.sellPrice)}</span></td>
               <td><button class="btn-primary btn-sm" type="button">+</button></td>`;
             tr.querySelector("button").onclick = () => addProductToCart(p);
             ptb.appendChild(tr);
@@ -1218,7 +1269,6 @@
         state.products
           .filter((p) => !sq || `${p.barcode || ""} ${p.altBarcode || ""} ${p.category || ""} ${p.sku || ""} ${p.name} ${p.note || ""}`.toLowerCase().includes(sq))
           .forEach((p) => {
-            const lotsHtml = (p.lots || []).map((l) => `<span class="lot-pill">${l.lotId}: ${l.qty} əd | Alış ${fmt(l.buyPrice)}</span>`).join("");
             const tr = document.createElement("tr");
             tr.innerHTML = `
               <td>${p.barcode || "—"}</td>
@@ -1228,8 +1278,8 @@
               <td class="wrap-cell"><strong>${p.name}</strong></td>
               <td class="wrap-cell">${p.note || "—"}</td>
               <td>${totalQty(p)}</td>
-              <td>${lotsHtml || "—"}</td>
-              <td>${fmt(p.sellPrice)}</td>
+              <td><span class="price-buy">${buyPriceDisplay(p)}</span></td>
+              <td><span class="price-sell">${fmt(p.sellPrice)}</span></td>
               <td style="display:flex; gap:6px;">
                 <button class="btn-sm" type="button" onclick="openEditProduct('${p.id}')">Düzəliş</button>
                 <button class="btn-danger btn-sm" type="button" onclick="deleteProduct('${p.id}')">Sil</button>
@@ -1248,7 +1298,7 @@
               <td><strong>${r.code}</strong></td>
               <td>${new Date(r.date).toLocaleString("az-AZ")}</td>
               <td>${r.customerName || "—"}<div class="muted">${r.customerPhone || ""}</div></td>
-              <td>${fmt(r.total)}</td>
+              <td><span class="price-sell">${fmt(r.total)}</span></td>
               <td class="${isKassir ? "hidden" : ""}">${fmt(r.profit)}</td>
               <td>${r.status}</td>
               <td style="display:flex; gap:6px;">
